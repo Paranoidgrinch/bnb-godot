@@ -8,6 +8,8 @@ Writes src/combo-*.png (white on black, like the other sources); make_relic_icon
                            delapouite's pulley-hook.
   combo-tombstone-iii.png  Third Obituary: lorc's tombstone with a Roman III under the inscription.
   combo-knot-scissors.png  Cut Rope: delapouite's knot with lorc's scissors at it.
+  combo-single-earring.png Guest-Right Brooch (user, 2026-11-30: "nur ein Ohrring"): the left one of delapouite's
+                           heart-earrings, alone.
 """
 import io
 import pathlib
@@ -73,9 +75,14 @@ def knot_scissors() -> Image.Image:
     return ImageChops.lighter(ImageChops.subtract(knot, gap(scissors, 25)), scissors)
 
 
+def single_earring() -> Image.Image:
+    pair = svg("gi-delapouite--heart-earrings.svg")
+    return square(pair.crop((0, 0, pair.size[0] * 47 // 100, pair.size[1])))
+
+
 def main() -> None:
     for name, make in (("combo-hook-weight.png", hook_weight), ("combo-tombstone-iii.png", tombstone_iii),
-                       ("combo-knot-scissors.png", knot_scissors)):
+                       ("combo-knot-scissors.png", knot_scissors), ("combo-single-earring.png", single_earring)):
         make().save(SRC / name, optimize=True)
         print(name)
 
