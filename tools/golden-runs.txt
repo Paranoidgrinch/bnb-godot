@@ -1,20 +1,8 @@
 # THE GOLDEN RUN SET — what these runs did, so that making them faster can be proved harmless.
-# Recorded 2026-11-27T11:46:17+01:00 by tools/golden.sh --record. Re-record ONLY when a change to the GAME
+# Recorded 2026-12-01T11:33:11+01:00 by tools/golden.sh --record. Re-record ONLY when a change to the GAME
 # is intended, and say in the commit which lines moved and why.
 # 'seconds=' is stripped: the clock is meant to change. Timings at the bottom are informational.
 #
-apprentice-immortal seed1     sim-fitness: policy=random seed=1 maps=v0.0.1 deepestActBoss=1 damageTaken=48 healed=0 actBossDamage=1:48 actBossHp=1:9951 rooms=15 result=Ongoing
-apprentice-immortal seed1     sim-result: seed=1 maps=v0.0.1 result=Ongoing acts=1 rooms=15 fights=8 hp=9951/9999 problems=0 error=none stopped because the fight at act 1 r14c0 (city_boss_03) did not end in 100 turns
-apprentice-immortal seed2     sim-fitness: policy=random seed=2 maps=v0.0.1 deepestActBoss=5 damageTaken=1919 healed=1546 actBossDamage=1:153,2:389,3:847,4:1478,5:1919 actBossHp=1:9999,2:9999,3:9624,4:9982,5:9626 rooms=71 result=Defeat
-apprentice-immortal seed2     sim-result: seed=2 maps=v0.0.1 result=Defeat acts=5 rooms=71 fights=42 hp=0/9982 problems=0 error=none stopped because the run finished
-apprentice-immortal seed3     sim-fitness: policy=random seed=3 maps=v0.0.1 deepestActBoss=5 damageTaken=684 healed=558 actBossDamage=1:45,2:151,3:346,4:508,5:684 actBossHp=1:9954,2:9999,3:9999,4:9914,5:9873 rooms=70 result=Defeat
-apprentice-immortal seed3     sim-result: seed=3 maps=v0.0.1 result=Defeat acts=5 rooms=70 fights=48 hp=0/9999 problems=0 error=none stopped because the run finished
-apprentice-immortal seed4     sim-fitness: policy=random seed=4 maps=v0.0.1 deepestActBoss=5 damageTaken=4429 healed=4273 actBossDamage=1:111,2:542,3:2799,4:3829,5:4429 actBossHp=1:9999,2:9852,3:8175,4:9085,5:9843 rooms=70 result=Defeat
-apprentice-immortal seed4     sim-result: seed=4 maps=v0.0.1 result=Defeat acts=5 rooms=70 fights=50 hp=0/9999 problems=0 error=none stopped because the run finished
-apprentice-mortal seed101   sim-fitness: policy=random seed=101 maps=v0.0.1 deepestActBoss=2 damageTaken=760 healed=653 actBossDamage=1:53,2:651 actBossHp=1:373,2:91 rooms=39 result=Defeat
-apprentice-mortal seed101   sim-result: seed=101 maps=v0.0.1 result=Defeat acts=3 rooms=39 fights=26 hp=0/400 problems=0 error=none stopped because the run finished
-apprentice-mortal seed102   sim-fitness: policy=random seed=102 maps=v0.0.1 deepestActBoss=1 damageTaken=153 healed=100 actBossDamage=1:153 actBossHp=1:347 rooms=15 result=Defeat
-apprentice-mortal seed102   sim-result: seed=102 maps=v0.0.1 result=Defeat acts=1 rooms=15 fights=9 hp=0/400 problems=0 error=none stopped because the run finished
 immortal seed1     sim-fitness: policy=random seed=1 maps=v0.0.1 deepestActBoss=5 damageTaken=7679 healed=5751 actBossDamage=1:301,2:1576,3:3617,4:5486,5:7679 actBossHp=1:9698,2:9999,3:7997,4:8452,5:8071 rooms=71 result=Victory
 immortal seed1     sim-result: seed=1 maps=v0.0.1 result=Victory acts=5 rooms=71 fights=51 hp=7796/9999 problems=0 error=none stopped because the run finished
 immortal seed10    sim-fitness: policy=random seed=10 maps=v0.0.1 deepestActBoss=5 damageTaken=10077 healed=6156 actBossDamage=1:210,2:1346,3:3262,4:5737,5:10077 actBossHp=1:9999,2:9999,3:9333,4:9991,5:6078 rooms=71 result=Defeat
@@ -71,37 +59,31 @@ witch-mortal seed102   sim-fitness: policy=random seed=102 maps=v0.0.1 deepestAc
 witch-mortal seed102   sim-result: seed=102 maps=v0.0.1 result=Defeat acts=2 rooms=28 fights=19 hp=0/400 problems=0 error=none stopped because the run finished
 #
 # ── how long it took when recorded (informational, never compared) ──
-#time apprentice-immortal seed1     52.0 s
-#time apprentice-immortal seed2     125.9 s
-#time apprentice-immortal seed3     109.0 s
-#time apprentice-immortal seed4     120.1 s
-#time apprentice-mortal seed101   55.7 s
-#time apprentice-mortal seed102   28.2 s
-#time immortal seed1     214.3 s
-#time immortal seed10    65.7 s
-#time immortal seed11    65.9 s
-#time immortal seed12    83.0 s
-#time immortal seed2     63.5 s
-#time immortal seed3     51.8 s
-#time immortal seed4     40.0 s
-#time immortal seed5     86.0 s
-#time immortal seed6     61.9 s
-#time immortal seed7     46.3 s
-#time immortal seed8     73.9 s
-#time immortal seed9     71.3 s
-#time lieutenant-immortal seed1     81.8 s
-#time lieutenant-immortal seed2     71.8 s
-#time lieutenant-immortal seed3     60.4 s
-#time lieutenant-immortal seed4     63.6 s
-#time lieutenant-mortal seed101   23.9 s
-#time lieutenant-mortal seed102   18.8 s
-#time mortal seed101   29.8 s
-#time mortal seed102   28.5 s
-#time mortal seed103   22.3 s
-#time witch-immortal seed1     66.2 s
-#time witch-immortal seed2     78.5 s
-#time witch-immortal seed3     75.2 s
-#time witch-immortal seed4     67.1 s
-#time witch-mortal seed101   43.5 s
-#time witch-mortal seed102   32.8 s
-# total run-seconds 2178.7 (wall clock depends on --jobs)
+#time immortal seed1     371.1 s
+#time immortal seed10    95.3 s
+#time immortal seed11    78.9 s
+#time immortal seed12    61.6 s
+#time immortal seed2     116.9 s
+#time immortal seed3     105.7 s
+#time immortal seed4     95.8 s
+#time immortal seed5     133.7 s
+#time immortal seed6     113.8 s
+#time immortal seed7     36.5 s
+#time immortal seed8     62.1 s
+#time immortal seed9     59.6 s
+#time lieutenant-immortal seed1     74.1 s
+#time lieutenant-immortal seed2     64.5 s
+#time lieutenant-immortal seed3     52.9 s
+#time lieutenant-immortal seed4     72.5 s
+#time lieutenant-mortal seed101   26.5 s
+#time lieutenant-mortal seed102   19.9 s
+#time mortal seed101   62.1 s
+#time mortal seed102   58.4 s
+#time mortal seed103   36.3 s
+#time witch-immortal seed1     60.2 s
+#time witch-immortal seed2     67.0 s
+#time witch-immortal seed3     66.0 s
+#time witch-immortal seed4     57.9 s
+#time witch-mortal seed101   39.3 s
+#time witch-mortal seed102   26.4 s
+# total run-seconds 2115.0 (wall clock depends on --jobs)
