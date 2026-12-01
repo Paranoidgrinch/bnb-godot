@@ -14,6 +14,7 @@
 # Tools, found on PATH or in ~/.local/opt (neither needs root):
 #   makensis       apt-get download nsis nsis-common && dpkg -x each into ~/.local/opt/nsis-deb/root
 #   appimagetool   github.com/AppImage/appimagetool/releases → ~/.local/opt/appimagetool-x86_64.AppImage
+#   zip            apt-get download zip && dpkg -x into ~/.local/opt/zip-deb/root, linked into ~/.local/bin
 #
 #   tools/release.sh               export, then package
 #   tools/release.sh --no-export   package what is already in build/
@@ -56,6 +57,7 @@ appimagetool=$(command -v appimagetool || true)
 [[ -z "$appimagetool" && -x "$opt/appimagetool-x86_64.AppImage" ]] && appimagetool="$opt/appimagetool-x86_64.AppImage"
 [[ -n "$makensis" ]] || { echo "makensis not found (see the header)" >&2; exit 1; }
 [[ -n "$appimagetool" ]] || { echo "appimagetool not found (see the header)" >&2; exit 1; }
+command -v zip >/dev/null || { echo "zip not found (see the header)" >&2; exit 1; }
 if (( publish )); then
   command -v butler >/dev/null || { echo "butler not found (see the header)" >&2; exit 1; }
   [[ -f "$HOME/.config/itch/butler_creds" ]] || { echo "butler is not logged in: run 'butler login' once" >&2; exit 1; }
