@@ -3,7 +3,7 @@
 #
 #   tools/bench.sh                         # 50 runs each at the game's own health, 10 immortal each
 #   tools/bench.sh --runs 200 --immortal 20 --jobs 8
-#   tools/bench.sh --characters "hedge_witch lieutenant"
+#   tools/bench.sh --characters "sorcerers_apprentice lieutenant"
 #
 # Every character walks the SAME seeds, so a difference between two columns is the character and not the dice.
 # Two bodies:
@@ -23,8 +23,8 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 
 runs=50; immortal=10; seed_from=1; jobs=6; out=""
-# (The Sorcerer's Apprentice is shelved since 2026-12-01: bnb-content Converter/Archived.cs.)
-characters="bureaucrat hedge_witch lieutenant"
+# (The Sorcerer's Apprentice is the rebuilt one with the brooms since 2026-12-02: bnb-content Converter/Zauberlehrling/.)
+characters="bureaucrat hedge_witch sorcerers_apprentice lieutenant"
 BOT=../RogueDeck-Core/src/RogueDeck.Bot.Cli
 while [[ $# -gt 0 ]]; do
   case "$1" in

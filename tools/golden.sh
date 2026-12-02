@@ -69,10 +69,10 @@ MORTAL_SEEDS=(101 102 103)
 # runner only: the console runner has no character choice yet.
 WITCH_IMMORTAL_SEEDS=(1 2 3 4)
 WITCH_MORTAL_SEEDS=(101 102)
-# …and THE SORCERER'S APPRENTICE'S, the same way: `apprentice-` in front of every line of his. Empty while he is
-# shelved (bnb-content Converter/Archived.cs, 2026-12-01); his seeds were (1 2 3 4) and (101 102).
-APPRENTICE_IMMORTAL_SEEDS=()
-APPRENTICE_MORTAL_SEEDS=()
+# …and THE SORCERER'S APPRENTICE'S, the same way: `apprentice-` in front of every line of his. Since 2026-12-02 the
+# rebuilt one, with his brooms (bnb-content Converter/Zauberlehrling/), under the same id.
+APPRENTICE_IMMORTAL_SEEDS=(1 2 3 4)
+APPRENTICE_MORTAL_SEEDS=(101 102)
 # …and THE LIEUTENANT'S: `lieutenant-` in front of every line of hers.
 LIEUTENANT_IMMORTAL_SEEDS=(1 2 3 4)
 LIEUTENANT_MORTAL_SEEDS=(101 102)
