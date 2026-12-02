@@ -4098,8 +4098,7 @@ public partial class SessionScreen : Control
         // A hero carrying a staff or a pot gives its figure's height to them: the tool is what she plays with, and the
         // arena has no more height to give since the hand grew (playtest 3).
         var tools = (combat.State.GetWand(combat.HeroId) is not null ? StaffHeight + 4 : 0)
-            + (combat.Actions.Any(a => a.value == BrewAction) ? PotHeight + 22 : 0)
-            + (combat.State.GetBroomLine(combat.HeroId) is not null ? BroomLineHeight + 4 : 0);
+            + (combat.Actions.Any(a => a.value == BrewAction) ? PotHeight + 22 : 0);
         var heroBox = CombatantBox(combat, hero, isHero: true, HeroColumn, nameBand,
             Math.Max(40, bodyHeight - tools), arenaHeight);
         // ⚠ THE COLUMNS HANG FROM A COMMON TOP, they are not each centred in the row. Centred, a body carrying
@@ -4107,6 +4106,15 @@ public partial class SessionScreen : Control
         // different part of every column. Hung, the row reads as a row and the overflow is in one place.
         heroBox.SizeFlagsVertical = SizeFlags.ShrinkBegin;
         arena.AddChild(heroBox);
+        // HIS BROOMS stand beside him as small figures (SessionBrooms), their feet level with his.
+        if (BroomLine(combat, BroomColumn) is { } brooms)
+        {
+            var stand = new MarginContainer { SizeFlagsVertical = SizeFlags.ShrinkBegin, MouseFilter = MouseFilterEnum.Pass };
+            stand.AddThemeConstantOverride("margin_top", nameBand + Math.Max(0, bodyHeight - BroomFigureHeight));
+            stand.AddThemeConstantOverride("margin_left", 6);
+            stand.AddChild(brooms);
+            arena.AddChild(stand);
+        }
         // THE REST OF THE PARTY stands behind this machine's hero, a size smaller: their health, their guard,
         // their energy, and whether they have ended their turn — what a player needs to know of the others to
         // play beside them. A solo fight has nobody here.
@@ -4885,14 +4893,6 @@ public partial class SessionScreen : Control
             spent += PotHeight + 18 + 4;
         }
 
-        // …and the line of brooms, over his (SessionBrooms).
-        if (isHero && BroomLine(combat, width - 20) is { } brooms)
-        {
-            var holder = new CenterContainer();
-            holder.AddChild(brooms);
-            box.AddChild(holder);
-            spent += BroomLineHeight + 4;
-        }
 
         if (StatusChips(combat, combatant) is { } chips)
             box.AddChild(Bounded(chips, combatant, width, Mathf.FloorToInt(arenaHeight) - spent));

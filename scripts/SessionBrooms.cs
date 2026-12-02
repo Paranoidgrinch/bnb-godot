@@ -5,7 +5,7 @@ using RogueDeck.Scenario.Scripting;
 namespace BnbGodot;
 
 // THE SORCERER'S APPRENTICE'S BROOMS on the fight screen (bnb-content zauberlehrling_master.md §2, ZAUBERLEHRLING_PLAN
-// §3). Over his effects stands the line of brooms, front first: each broom with its Momentum under it, each bucket
+// §3). Beside him, between him and the enemies, stands the line of brooms as small figures, front first: each broom with its Momentum under it, each bucket
 // with the water it holds, the Old Broom with the red string round its handle, a Restless broom with its motion
 // lines, a Soaked one dripping. Under the line, his Puddles as a gauge of ten. Nothing here is pressed: the brooms do
 // what the cards and the end of the turn tell them, and the hover says what each one will do.
@@ -13,7 +13,8 @@ public partial class SessionScreen
 {
     private const int BroomFigureHeight = 62;
     private const int BroomGaugeHeight = 10;
-    private const int BroomLineHeight = BroomFigureHeight + BroomGaugeHeight + 18;
+    // Beside him in the arena: room for five small figures.
+    private const int BroomColumn = 200;
 
     // How often the broom line was drawn — a smoke probe can read it.
     public static int BroomLinesDrawn { get; private set; }
@@ -85,10 +86,21 @@ public partial class SessionScreen
         state.AddThemeColorOverride("font_color", puddles >= rules.OverflowAt - 2 ? MoonvineTheme.Harm : MoonvineTheme.TextSoft);
         column.AddChild(state);
 
-        column.TooltipText = string.Join("\n", figures.Select((f, i) => FigureText(f, i, rules)).Append(
+        // A faint ground under the figures, so they read on any arena picture.
+        var ground = new PanelContainer { Name = "Brooms", MouseFilter = MouseFilterEnum.Stop };
+        ground.AddThemeStyleboxOverride("panel", new StyleBoxFlat
+        {
+            BgColor = new Color(MoonvineTheme.Bg, 0.55f),
+            CornerRadiusTopLeft = 6, CornerRadiusTopRight = 6, CornerRadiusBottomLeft = 6, CornerRadiusBottomRight = 6,
+            ContentMarginLeft = 4, ContentMarginRight = 4, ContentMarginTop = 4, ContentMarginBottom = 2,
+        });
+        column.Name = "BroomLine";
+        column.MouseFilter = MouseFilterEnum.Pass;
+        ground.AddChild(column);
+        ground.TooltipText = string.Join("\n", figures.Select((f, i) => FigureText(f, i, rules)).Append(
             $"\nPuddles {puddles}/{rules.OverflowAt}: at {rules.OverflowAt} the Overflow deals {rules.OverflowDamage} damage " +
             "to every enemy and to you, past Block, and the Puddles go back to 0."));
-        return column;
+        return ground;
     }
 
     private static string FigureText(BroomFigure f, int index, BroomRules rules)
