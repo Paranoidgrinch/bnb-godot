@@ -78,6 +78,19 @@ public partial class SessionScreen
     // cast once a card is in it, Exhaustion once a cast has added some, the elements once one is on the table.
     private static IEnumerable<string> ApprenticeMomentsHere(RogueDeck.Scenario.Scripting.ICombatView combat)
     {
+        // The rebuilt Apprentice (Tutorial.ZauberlehrlingSteps) has brooms, not a wand: the brooms at once, a bucket
+        // once one stands, the Puddles once the first is fetched, Sweepings once an enemy carries some.
+        if (combat.State.GetBroomLine(combat.HeroId) is { } line)
+        {
+            yield return "ap.brooms";
+            if (line.Figures.Any(f => f.IsBucket))
+                yield return "ap.bucket";
+            if (line.Puddles >= 1 || line.Overflows >= 1)
+                yield return "ap.puddles";
+            if (combat.State.Combatants.Any(c => c.IsAlive && c.Statuses.Any(s => s.DefinitionId.value == "zl_sweepings")))
+                yield return "ap.sweepings";
+            yield break;
+        }
         if (!combat.Actions.Any(a => a.value == WandCast) || combat.State.GetWand(combat.HeroId) is not { } wand)
             yield break;
         yield return "ap.wand";
@@ -274,6 +287,8 @@ public partial class SessionScreen
         "ap.cast" => FindNamed(this, "WandRow"),
         "ap.exhaustion" => FindNamed(this, "WandExhaustion"),
         "ap.elements" => _enemyRow,
+        "ap.brooms" or "ap.bucket" or "ap.puddles" => FindNamed(this, "Brooms"),
+        "ap.sweepings" => _enemyRow,
         "lt.authority" or "lt.order" or "lt.open_guard" or "lt.strength" => FindNamed(this, "StatusChips"),
         "lt.challenge" => _enemyRow,
         "reward" or "event" or "shop" or "rest" => _main,

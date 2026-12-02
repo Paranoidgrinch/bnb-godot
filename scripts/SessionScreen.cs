@@ -191,6 +191,8 @@ public partial class SessionScreen : Control
             _ = SmokeCauldron();
         else if (OS.GetCmdlineUserArgs().Contains("--smoke-wand"))
             _ = SmokeWand();
+        else if (OS.GetCmdlineUserArgs().Contains("--smoke-brooms"))
+            _ = SmokeBrooms();
         else if (OS.GetCmdlineUserArgs().Contains("--smoke-target"))
             SmokeTarget();
         else if (OS.GetCmdlineUserArgs().Contains("--smoke-draw"))
@@ -4096,7 +4098,8 @@ public partial class SessionScreen : Control
         // A hero carrying a staff or a pot gives its figure's height to them: the tool is what she plays with, and the
         // arena has no more height to give since the hand grew (playtest 3).
         var tools = (combat.State.GetWand(combat.HeroId) is not null ? StaffHeight + 4 : 0)
-            + (combat.Actions.Any(a => a.value == BrewAction) ? PotHeight + 22 : 0);
+            + (combat.Actions.Any(a => a.value == BrewAction) ? PotHeight + 22 : 0)
+            + (combat.State.GetBroomLine(combat.HeroId) is not null ? BroomLineHeight + 4 : 0);
         var heroBox = CombatantBox(combat, hero, isHero: true, HeroColumn, nameBand,
             Math.Max(40, bodyHeight - tools), arenaHeight);
         // ⚠ THE COLUMNS HANG FROM A COMMON TOP, they are not each centred in the row. Centred, a body carrying
@@ -4880,6 +4883,15 @@ public partial class SessionScreen : Control
             holder.AddChild(cauldron);
             box.AddChild(holder);
             spent += PotHeight + 18 + 4;
+        }
+
+        // …and the line of brooms, over his (SessionBrooms).
+        if (isHero && BroomLine(combat, width - 20) is { } brooms)
+        {
+            var holder = new CenterContainer();
+            holder.AddChild(brooms);
+            box.AddChild(holder);
+            spent += BroomLineHeight + 4;
         }
 
         if (StatusChips(combat, combatant) is { } chips)
