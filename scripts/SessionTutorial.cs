@@ -125,20 +125,23 @@ public partial class SessionScreen
             yield return "lt.strength";
     }
 
-    // HER SIDE OF THE LESSON (Tutorial.WitchSteps): told only while the hero has a cauldron, each the first time the
-    // fight shows it — the pot and its lid at once, the families when the first card is in, Brew when it is Ready,
-    // and Hexed, Misfortune and Hearth the first time an enemy carries the one or she has HP to heal.
+    // HER SIDE OF THE LESSON (Tutorial.WitchSteps): told only while the hero has a pot, each the first time the fight
+    // shows it — the pot at once, the families when the first card is in, the boil when a Brew is in her hand, Pluck
+    // when a Morsel is in the pot, and Hexed, Misfortune and Mend the first time an enemy carries the one or she has
+    // HP to mend.
     private static IEnumerable<string> WitchMomentsHere(RogueDeck.Scenario.Scripting.ICombatView combat)
     {
         if (!combat.Actions.Any(a => a.value == CauldronAction))
             yield break;
         yield return "witch.cauldron";
-        yield return "witch.shelter";
-        var pot = combat.State.GetCardZones(combat.HeroId).SetAside.Count;
-        if (pot >= 1)
+        var pot = combat.State.GetCardZones(combat.HeroId).SetAside;
+        if (pot.Count >= 1)
             yield return "witch.families";
-        if (pot >= 3)
+        if (combat.Hand.Any(c => c.DefinitionId.value.StartsWith("brew_", StringComparison.Ordinal)
+                || c.DefinitionId.value.StartsWith("recipe_", StringComparison.Ordinal)))
             yield return "witch.brew";
+        if (pot.Any(c => c.DefinitionId.value.StartsWith("morsel_", StringComparison.Ordinal)))
+            yield return "witch.pluck";
         var enemies = combat.State.Combatants.Where(c => c.Id != combat.HeroId && c.IsAlive).ToList();
         if (enemies.Any(e => e.Statuses.Any(st => st.DefinitionId.value == "hexed")))
             yield return "witch.hexed";
@@ -277,8 +280,9 @@ public partial class SessionScreen
         "combat.relics" => FindNamed(_combatRoot, RelicGridName),
         "combat.multiple" => _enemyRow,
         "elite.rules" => FindNamed(this, "FightRules"),
-        "witch.cauldron" or "witch.brew" => FindNamed(this, "Cauldron"),
-        "witch.shelter" or "witch.families" => FindNamed(this, "Cauldron"),
+        "witch.cauldron" => FindNamed(this, "Cauldron"),
+        "witch.brew" => _regionHand,
+        "witch.families" or "witch.pluck" => FindNamed(this, "Cauldron"),
         "witch.recipes" => FindNamed(this, "RecipeBookButton") ?? _main,
         "witch.hexed" or "witch.misfortune" => _enemyRow,
         "witch.hearth" => FindNamed(this, "Incoming"),
@@ -405,8 +409,9 @@ public partial class SessionScreen
         GetTree().Quit(done && missing.Count == 0 ? 0 : 1);
     }
 
-    // The probe's witch: brew when she can, otherwise one card into the pot each turn while it has room — so the
-    // pot, its families and the Brew all come up the way a player meets them. False: play a card as usual.
+    // The probe's witch: play a Brew when she holds one, plays Crow's Peck when she can (so a Morsel comes up), and
+    // otherwise one card into the pot each turn — so the pot, its families, the boil and the Brew all come up the way
+    // a player meets them. False: play a card as usual.
     private bool _cookedThisTurn;
     private int _cookRound = -1;
 
@@ -414,17 +419,17 @@ public partial class SessionScreen
     {
         var combat = driver.Current!;
         var add = combat.Actions.FirstOrDefault(a => a.value == CauldronAction);
-        var brew = combat.Actions.FirstOrDefault(a => a.value == BrewAction);
         if (add.value is null)
             return false;
         if (_cookRound != combat.State.CurrentRound)
             (_cookRound, _cookedThisTurn) = (combat.State.CurrentRound, false);
         var target = FirstLivingEnemy(combat);
-        if (brew.value is not null && combat.CanUse(brew, target))
-        {
-            driver.UseAction(brew, target);
-            return true;
-        }
+        foreach (var id in new[] { "brew_", "recipe_", "crows_peck" })
+            if (combat.Hand.FirstOrDefault(c => c.DefinitionId.value.StartsWith(id, StringComparison.Ordinal) && combat.CanPlay(c.Id)) is { } card)
+            {
+                driver.PlayCard(card.Id, target);
+                return true;
+            }
         if (!_cookedThisTurn && combat.CanUse(add, target))
         {
             _cookedThisTurn = true;

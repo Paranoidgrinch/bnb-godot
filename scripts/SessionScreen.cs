@@ -3653,7 +3653,8 @@ public partial class SessionScreen : Control
                 Rarity: presentation?.Rarity,
                 CostTip: CostLabel(definitionId),
                 Dimmed: dimmed,
-                Armed: selected),
+                Armed: selected,
+                Badge: FamilyBadge(definitionId)),
             onClick);
         if (string.IsNullOrWhiteSpace(caption))
             return face;
@@ -4098,7 +4099,7 @@ public partial class SessionScreen : Control
         // A hero carrying a staff or a pot gives its figure's height to them: the tool is what she plays with, and the
         // arena has no more height to give since the hand grew (playtest 3).
         var tools = (combat.State.GetWand(combat.HeroId) is not null ? StaffHeight + 4 : 0)
-            + (combat.Actions.Any(a => a.value == BrewAction) ? PotHeight + 22 : 0);
+            + (combat.Actions.Any(a => a.value == CauldronAction) ? PotHeight + 22 : 0);
         var heroBox = CombatantBox(combat, hero, isHero: true, HeroColumn, nameBand,
             Math.Max(40, bodyHeight - tools), arenaHeight);
         // ⚠ THE COLUMNS HANG FROM A COMMON TOP, they are not each centred in the row. Centred, a body carrying
@@ -4850,11 +4851,32 @@ public partial class SessionScreen : Control
             // faculty the player had been given reached nothing. The extra days are drawn dimmer and
             // numbered, because they are a forecast and the first line is the promise.
             var days = combat.UpcomingIntentsFor(combatant.Id);
+            // A Jinxed enemy (the Hedge Witch's Misfortune landed) takes its next action for nothing: the promise
+            // is drawn faded, and says so.
+            var jinxed = combatant.Statuses.Any(s => s.DefinitionId.value == "jinxed");
             for (var ahead = 0; ahead < days.Count; ahead++)
             {
-                box.AddChild(IntentPlate(days[ahead], ahead, width,
-                    ahead == 0 ? ForeseenBlow(combat, combatant.Id) : null));
+                var plate = IntentPlate(days[ahead], ahead, width, ahead == 0 ? ForeseenBlow(combat, combatant.Id) : null);
+                if (ahead == 0 && jinxed)
+                    plate.Modulate = new Color(1, 1, 1, 0.4f);
+                box.AddChild(plate);
                 spent += (ahead == 0 ? PromisePlate : ForecastPlate) + 4;
+            }
+            if (jinxed && days.Count > 0)
+            {
+                var fails = new Label
+                {
+                    Name = "Jinxed",
+                    Text = "✗ Jinxed: this action fails",
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    CustomMinimumSize = new Vector2(width, 0),
+                    TooltipText = "Jinxed: its next action is taken and does nothing.",
+                    MouseFilter = MouseFilterEnum.Pass,
+                };
+                fails.AddThemeColorOverride("font_color", MoonvineTheme.Signal);
+                fails.AddThemeFontSizeOverride("font_size", 11);
+                box.AddChild(fails);
+                spent += 18 + 4;
             }
             // In a party fight the promise says WHOM: the hero this enemy picked for the round.
             if (combat is PartyCombatSeatView && days.Count > 0
@@ -5180,7 +5202,8 @@ public partial class SessionScreen : Control
                 CostTip: hidden ? "" : CostLabel(definition),
                 Dimmed: !affordable,
                 Armed: highlighted,
-                Marks: marks),
+                Marks: marks,
+                Badge: FamilyBadge(definition)),
             onClick, scale);
     }
 
@@ -6742,16 +6765,12 @@ public partial class SessionScreen : Control
         var name = definition is not null && !string.IsNullOrWhiteSpace(definition.DisplayNameKey)
             ? definition.DisplayNameKey
             : Humanized(status.DefinitionId.value);
-        // THE HEDGE WITCH'S TWO COUNTS, said the way the canon asks (§4.2, §5): Hexed shows its stacks AND how
-        // close the third night is ("7 ••○" — two nights counted, it bursts at this body's next turn end),
-        // Misfortune shows the chance, never the stacks behind it.
-        if (status.DefinitionId.value == "hexed" && bearer is not null)
-        {
-            var step = Math.Clamp(bearer.Counters.GetValueOrDefault(new CounterId("threefold_step")), 0, 2);
-            return (name, $"{status.Stacks} {new string('•', step)}{new string('○', 3 - step)}");
-        }
+        // THE HEDGE WITCH'S COUNTS (v2): Hexed is what it bursts for at the next boil; Misfortune is the chance it is
+        // rolled at (at most 60 %), never more than the roll can give.
+        if (status.DefinitionId.value == "hexed")
+            return (name, $"{status.Stacks}");
         if (status.DefinitionId.value == "misfortune")
-            return (name, $"{Math.Min(status.Stacks, 12) * 5}%");
+            return (name, $"{Math.Min(status.Stacks, 60)}%");
         var magnitude = status.Stacks > 0 && (definition?.UsesStacks ?? true) ? $"{status.Stacks}"
             : status.DurationTurns > 0 && (definition?.UsesDuration ?? true) ? $"{status.DurationTurns}t"
             : status.Charges > 0 && (definition?.UsesCharges ?? true) ? $"{status.Charges}c" : "";

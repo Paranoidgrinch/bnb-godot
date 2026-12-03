@@ -263,7 +263,12 @@ public partial class SessionScreen
                     _wandGhost = WandGhost(press.Card.Value);
                 }
                 if (_wandGhost is { } ghost && IsInstanceValid(ghost))
+                {
                     ghost.GlobalPosition = motion.GlobalPosition + new Vector2(12, -10);
+                    // Over the pot, the ghost says what the card would make there.
+                    if (press.Card is { } held && press.Slot is null && _potView is { } over && IsInstanceValid(over))
+                        PotGhostHint(ghost, held, over.GetGlobalRect().Grow(6).HasPoint(motion.GlobalPosition));
+                }
                 return false;
             case InputEventMouseButton { Pressed: false, ButtonIndex: MouseButton.Left } release:
                 var dragged = _wandDragging;
@@ -276,12 +281,9 @@ public partial class SessionScreen
                 _wandGhost = null;
                 if (!dragged)
                 {
-                    // A click on the pot brews.
+                    // A click on the pot does nothing: it boils by itself.
                     if (onPot)
-                    {
-                        PotDo(BrewAction, null);
                         return true;
-                    }
                     // A click on the staff or one of its slots casts; a click on a hand card is the card's own.
                     if (press.Card is null || press.Slot is not null)
                     {

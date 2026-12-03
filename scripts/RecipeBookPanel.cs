@@ -105,7 +105,7 @@ public partial class RecipeBookPanel : PanelContainer
         switch (section)
         {
             case Section.Everyday:
-                Note("Three of one family make a concentrated brew; any other mix gives what each ingredient gives.");
+                Note("Three of one family make a Strong Brew; any other mix gives what each ingredient gives.");
                 foreach (var recipe in RecipeBook.Family(blueprint))
                     Row(recipe.Name, recipe.Families, recipe.Effect);
                 break;
@@ -113,11 +113,12 @@ public partial class RecipeBookPanel : PanelContainer
             case Section.Worked:
                 var found = RecipeBook.Hidden(blueprint).Where(r => RecipeBook.Discovered(r.Number)).ToList();
                 if (found.Count == 0)
-                    Note("Nothing yet. Some three cards, brewed together, make something the book does not know.");
+                    Note("Nothing yet. Every Rare hides a recipe: in the pot with the right two families it makes something of its own.");
                 var names = blueprint.Cards.ToDictionary(c => c.Id, c => c.NameKey, StringComparer.Ordinal);
                 foreach (var recipe in found)
                     Row(recipe.Name,
-                        string.Join(" + ", recipe.Cards.Select(c => c == "dregs" ? "Dregs" : names.GetValueOrDefault(c, c))),
+                        string.Join(" + ", recipe.Cards.Select(c => c.StartsWith("fam_", StringComparison.Ordinal)
+                            ? char.ToUpperInvariant(c[4]) + c[5..] : names.GetValueOrDefault(c, c))),
                         recipe.Effect);
                 break;
 

@@ -177,7 +177,9 @@ public static class CardVisuals
         bool Dimmed,
         bool Armed,
         IReadOnlyList<(string Label, string Explanation)>? Marks = null,
-        string Hint = "");
+        string Hint = "",
+        // The Hedge Witch's family of this card ("FANG", in its colour), shown only in her runs.
+        (string Label, Color Color, string Explanation)? Badge = null);
 
     public static Control Face(CardFace card, Action? onClick = null, float scale = 1f)
     {
@@ -316,6 +318,27 @@ public static class CardVisuals
         // overlay, or the overlay would swallow the hover that explains them — so each one is itself a button
         // that plays the card, and the card behaves the same wherever on it you click. Written in the stamp's
         // red, the one ink on the paper that says "the office did this".
+        // THE FAMILY BADGE (the Hedge Witch's runs only): the word in its family's colour, in the picture's top-left
+        // corner, on a scrap of dark paper so it reads over any picture.
+        if (card.Badge is { } badge)
+        {
+            var plate = new PanelContainer
+            {
+                AnchorLeft = box.Position.X + 0.03f, AnchorTop = box.Position.Y + 0.015f,
+                AnchorRight = box.Position.X + 0.03f, AnchorBottom = box.Position.Y + 0.015f,
+                GrowHorizontal = Control.GrowDirection.End,
+                GrowVertical = Control.GrowDirection.End,
+                TooltipText = badge.Explanation,
+                MouseFilter = onClick is null ? Control.MouseFilterEnum.Stop : Control.MouseFilterEnum.Pass,
+            };
+            plate.AddThemeStyleboxOverride("panel", MoonvineTheme.Panel(new Color(0.08f, 0.07f, 0.06f, 0.82f), badge.Color, radius: 3));
+            var word = new Label { Text = badge.Label, MouseFilter = Control.MouseFilterEnum.Ignore };
+            word.AddThemeColorOverride("font_color", badge.Color);
+            word.AddThemeFontSizeOverride("font_size", Math.Max(6, (int)Mathf.Round(8 * scale)));
+            plate.AddChild(word);
+            root.AddChild(plate);
+        }
+
         if (card.Marks is { Count: > 0 } marks)
         {
             var chips = new HBoxContainer

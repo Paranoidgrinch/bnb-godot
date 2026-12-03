@@ -1862,9 +1862,9 @@ public partial class Boot : Control
         foreach (var number in new[] { 1, 10 })
             RecipeBook.Discover(number);
         var panel = RecipeBookPanel.Open(this);
-        if (panel is null || family != 35 || hidden.Count != 20)
+        if (panel is null || family != 35 || hidden.Count != 25)
         {
-            GD.Print("smoke-recipe-book: FAILED — the book did not open, or its catalogue is not 35 + 20");
+            GD.Print("smoke-recipe-book: FAILED — the book did not open, or its catalogue is not 35 + 25");
             GetTree().Quit(1);
             return;
         }
