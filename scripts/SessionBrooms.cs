@@ -32,6 +32,11 @@ public partial class SessionScreen
         BroomLinesDrawn++;
         var figures = line.Figures.ToList();
         var puddles = line.Puddles;
+        // The rules as his rites and relics bend them (Rain Barrel: 15 / 15; Sleepless Brooms: all Restless).
+        var hero = combat.HeroId;
+        var overflowAt = Math.Max(1, BroomView.OverflowAt(combat.State, combat.Registry, hero));
+        var overflowDamage = BroomView.OverflowDamage(combat.State, combat.Registry, hero);
+        var restless = figures.Select(f => BroomView.IsRestless(combat.State, combat.Registry, hero, f)).ToList();
 
         var column = new VBoxContainer { Name = "Brooms", MouseFilter = MouseFilterEnum.Stop };
         column.AddThemeConstantOverride("separation", 2);
@@ -51,7 +56,7 @@ public partial class SessionScreen
                 if (f.IsBucket)
                     DrawBucket(row, font, cx, f);
                 else
-                    DrawBroom(row, cx, f);
+                    DrawBroom(row, cx, f, restless[i]);
                 // the number under the figure: its Momentum
                 row.DrawString(font, new Vector2(cx - slot / 2, BroomFigureHeight - 2), f.Momentum.ToString(),
                     HorizontalAlignment.Center, slot, 13, f.IsBucket ? MoonvineTheme.TextMuted : MoonvineTheme.Text);
@@ -67,7 +72,7 @@ public partial class SessionScreen
         gauge.Draw += () =>
         {
             var w = gauge.Size.X - 8;
-            var cells = Math.Max(1, rules.OverflowAt);
+            var cells = overflowAt;
             var cell = w / cells;
             for (var i = 0; i < cells; i++)
                 gauge.DrawRect(new Rect2(4 + i * cell + 1, 1, cell - 2, BroomGaugeHeight - 2),
@@ -77,13 +82,13 @@ public partial class SessionScreen
 
         var state = new Label
         {
-            Text = $"Puddles {puddles}/{rules.OverflowAt}",
+            Text = $"Puddles {puddles}/{overflowAt}",
             HorizontalAlignment = HorizontalAlignment.Center,
             CustomMinimumSize = new Vector2(width, 0),
             MouseFilter = MouseFilterEnum.Pass,
         };
         state.AddThemeFontSizeOverride("font_size", 11);
-        state.AddThemeColorOverride("font_color", puddles >= rules.OverflowAt - 2 ? MoonvineTheme.Harm : MoonvineTheme.TextSoft);
+        state.AddThemeColorOverride("font_color", puddles >= overflowAt - 2 ? MoonvineTheme.Harm : MoonvineTheme.TextSoft);
         column.AddChild(state);
 
         // A faint ground under the figures, so they read on any arena picture.
@@ -97,16 +102,16 @@ public partial class SessionScreen
         column.Name = "BroomLine";
         column.MouseFilter = MouseFilterEnum.Pass;
         ground.AddChild(column);
-        ground.TooltipText = string.Join("\n", figures.Select((f, i) => FigureText(f, i, rules)).Append(
-            $"\nPuddles {puddles}/{rules.OverflowAt}: at {rules.OverflowAt} the Overflow deals {rules.OverflowDamage} damage " +
+        ground.TooltipText = string.Join("\n", figures.Select((f, i) => FigureText(f, i, rules, restless[i])).Append(
+            $"\nPuddles {puddles}/{overflowAt}: at {overflowAt} the Overflow deals {overflowDamage} damage " +
             "to every enemy and to you, past Block, and the Puddles go back to 0."));
         return ground;
     }
 
-    private static string FigureText(BroomFigure f, int index, BroomRules rules)
+    private static string FigureText(BroomFigure f, int index, BroomRules rules, bool restless)
     {
         var name = f.IsOld ? "The Old Broom" : index == 0 ? "Front broom" : $"Broom {index + 1}";
-        var marks = (f.Restless ? " Restless: it also sweeps at the start of your turn." : "")
+        var marks = (restless ? " Restless: it also sweeps at the start of your turn." : "")
             + (f.Soaked ? " Soaked: its next strike deals double." : "");
         return f.IsBucket
             ? $"{name}, standing still as a bucket: holds {f.Water} water (your Block). A hit bigger than that breaks it." +
@@ -115,7 +120,7 @@ public partial class SessionScreen
               $"adds {rules.SweepPuddles} Puddle and gains {rules.SweepMomentum} Momentum." + marks;
     }
 
-    private static void DrawBroom(Control on, float cx, BroomFigure f)
+    private static void DrawBroom(Control on, float cx, BroomFigure f, bool restless)
     {
         // the handle, the bristles, the binding
         on.DrawLine(new Vector2(cx + 4, 3), new Vector2(cx, 30), BroomWood, 3f, antialiased: true);
@@ -125,7 +130,7 @@ public partial class SessionScreen
         on.DrawLine(new Vector2(cx - 4, 31), new Vector2(cx + 4, 31), BroomWood, 2f);
         if (f.IsOld)
             on.DrawLine(new Vector2(cx + 2, 12), new Vector2(cx + 4, 16), MoonvineTheme.Harm, 3f, antialiased: true);
-        if (f.Restless)
+        if (restless)
             for (var k = 0; k < 2; k++)
                 on.DrawLine(new Vector2(cx - 18, 30 + k * 6), new Vector2(cx - 13, 30 + k * 6), MoonvineTheme.TextSoft, 1.5f);
         if (f.Soaked)
