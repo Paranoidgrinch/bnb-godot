@@ -193,6 +193,8 @@ public partial class SessionScreen : Control
             _ = SmokeWand();
         else if (OS.GetCmdlineUserArgs().Contains("--smoke-brooms"))
             _ = SmokeBrooms();
+        else if (OS.GetCmdlineUserArgs().Contains("--smoke-desk"))
+            _ = SmokeDesk();
         else if (OS.GetCmdlineUserArgs().Contains("--smoke-target"))
             SmokeTarget();
         else if (OS.GetCmdlineUserArgs().Contains("--smoke-draw"))
@@ -4116,6 +4118,15 @@ public partial class SessionScreen : Control
             stand.AddChild(brooms);
             arena.AddChild(stand);
         }
+        // HIS DESK lies beside him (SessionDesk): today's form, tomorrow's, the form deck and the Queue.
+        if (DeskPanel(combat, DeskColumn) is { } desk)
+        {
+            var stand = new MarginContainer { SizeFlagsVertical = SizeFlags.ShrinkBegin, MouseFilter = MouseFilterEnum.Pass };
+            stand.AddThemeConstantOverride("margin_top", nameBand);
+            stand.AddThemeConstantOverride("margin_left", 6);
+            stand.AddChild(desk);
+            arena.AddChild(stand);
+        }
         // THE REST OF THE PARTY stands behind this machine's hero, a size smaller: their health, their guard,
         // their energy, and whether they have ended their turn — what a player needs to know of the others to
         // play beside them. A solo fight has nobody here.
@@ -5203,7 +5214,9 @@ public partial class SessionScreen : Control
                 Dimmed: !affordable,
                 Armed: highlighted,
                 Marks: marks,
-                Badge: FamilyBadge(definition)),
+                Badge: FamilyBadge(definition),
+                // The Bureaucrat: this card stamps today's next box if it is played now.
+                Fits: !chosenNotPlayed && FitsNextBox(combat, definition)),
             onClick, scale);
     }
 

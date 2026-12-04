@@ -179,7 +179,9 @@ public static class CardVisuals
         IReadOnlyList<(string Label, string Explanation)>? Marks = null,
         string Hint = "",
         // The Hedge Witch's family of this card ("FANG", in its colour), shown only in her runs.
-        (string Label, Color Color, string Explanation)? Badge = null);
+        (string Label, Color Color, string Explanation)? Badge = null,
+        // The Bureaucrat: played now, this card stamps the next box of today's form — a green edge.
+        bool Fits = false);
 
     public static Control Face(CardFace card, Action? onClick = null, float scale = 1f)
     {
@@ -299,6 +301,17 @@ public static class CardVisuals
             var edge = new Panel { MouseFilter = Control.MouseFilterEnum.Ignore };
             var ring = MoonvineTheme.Panel(new Color(0, 0, 0, 0), MoonvineTheme.AccentLight, (int)Mathf.Round(4 * scale));
             ring.BorderWidthTop = ring.BorderWidthBottom = ring.BorderWidthLeft = ring.BorderWidthRight = 2;
+            edge.AddThemeStyleboxOverride("panel", ring);
+            edge.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+            root.AddChild(edge);
+        }
+
+        // Fits today's next box (the Bureaucrat): a green edge, the office's "approved" ink. Gold (picked up) wins.
+        if (card.Fits && !card.Armed)
+        {
+            var edge = new Panel { MouseFilter = Control.MouseFilterEnum.Ignore };
+            var ring = MoonvineTheme.Panel(new Color(0, 0, 0, 0), new Color("3f7d4e"), (int)Mathf.Round(4 * scale));
+            ring.BorderWidthTop = ring.BorderWidthBottom = ring.BorderWidthLeft = ring.BorderWidthRight = 3;
             edge.AddThemeStyleboxOverride("panel", ring);
             edge.SetAnchorsPreset(Control.LayoutPreset.FullRect);
             root.AddChild(edge);

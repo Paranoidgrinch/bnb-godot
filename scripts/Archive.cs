@@ -254,6 +254,9 @@ public static class Archive
             if (card.Tags.Count > 0)
                 facts.Add(("Type", string.Join(", ", card.Tags.Select(t => Humanized(t.value)))));
             var shelf = look?.Extra.GetValueOrDefault(SectionKey) ?? "Fight cards";
+            // A shelved character's old cards (bnb-content ArchiveSections.Shelved) are owned by nobody: not listed.
+            if (shelf == "Shelved")
+                continue;
             facts.Add(("Shelf", shelf));
             // WHO PUTS IT IN YOUR HAND, for a card no pool offers: the enemy, the fight, the event or the relic.
             if (look?.Extra.GetValueOrDefault("madeBy") is { Length: > 0 } makers)

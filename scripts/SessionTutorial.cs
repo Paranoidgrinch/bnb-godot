@@ -70,6 +70,7 @@ public partial class SessionScreen
             moments.AddRange(WitchMomentsHere(combat));
             moments.AddRange(ApprenticeMomentsHere(combat));
             moments.AddRange(LieutenantMomentsHere(combat));
+            moments.AddRange(BureaucratMomentsHere(combat));
         }
         return moments;
     }
@@ -102,6 +103,23 @@ public partial class SessionScreen
         string[] elements = ["singe", "grit", "flow", "gust"];
         if (combat.State.Combatants.Any(c => c.IsAlive && c.Statuses.Any(s => elements.Contains(s.DefinitionId.value))))
             yield return "ap.elements";
+    }
+
+    // HIS (Tutorial.BureaucratSteps): told only while the hero keeps a desk — the desk at once, a stamp once one lands, an
+    // Approval once one happens, the Queue once a card waits in it, Ratified once an enemy carries it.
+    private static IEnumerable<string> BureaucratMomentsHere(RogueDeck.Scenario.Scripting.ICombatView combat)
+    {
+        if (combat.State.GetDesk(combat.HeroId) is not { } desk)
+            yield break;
+        yield return "bu.desk";
+        if (desk.Stamps >= 1 || desk.StampedThisTurn >= 1)
+            yield return "bu.stamp";
+        if (desk.Approved >= 1)
+            yield return "bu.approved";
+        if (combat.State.GetCardZones(combat.HeroId).Queue.Count >= 1)
+            yield return "bu.queue";
+        if (combat.State.Combatants.Any(c => c.IsAlive && c.Statuses.Any(s => s.DefinitionId.value == "ratified")))
+            yield return "bu.ratified";
     }
 
     // HERS (Tutorial.LieutenantSteps): told only while the hero carries her command — Authority at once, then each
