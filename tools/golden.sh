@@ -76,6 +76,9 @@ APPRENTICE_MORTAL_SEEDS=(101 102)
 # …and THE LIEUTENANT'S: `lieutenant-` in front of every line of hers.
 LIEUTENANT_IMMORTAL_SEEDS=(1 2 3 4)
 LIEUTENANT_MORTAL_SEEDS=(101 102)
+# …and WÊ'S: `we-` in front of every line of his (bnb-content Converter/We/).
+WE_IMMORTAL_SEEDS=(1 2 3 4)
+WE_MORTAL_SEEDS=(101 102)
 
 desktop="$HOME/Desktop"; [[ -d "$HOME/Schreibtisch" ]] && desktop="$HOME/Schreibtisch"
 out="$desktop/bnb-golden/$(date +%Y%m%d-%H%M%S)"
@@ -120,7 +123,8 @@ fi
 echo "golden set: ${#IMMORTAL_SEEDS[@]} immortal + ${#MORTAL_SEEDS[@]} mortal runs (Bureaucrat), \
 ${#WITCH_IMMORTAL_SEEDS[@]} + ${#WITCH_MORTAL_SEEDS[@]} (Hedge Witch), \
 ${#APPRENTICE_IMMORTAL_SEEDS[@]} + ${#APPRENTICE_MORTAL_SEEDS[@]} (Sorcerer's Apprentice), \
-${#LIEUTENANT_IMMORTAL_SEEDS[@]} + ${#LIEUTENANT_MORTAL_SEEDS[@]} (Lieutenant), $jobs at a time, $drawn, $which_build"
+${#LIEUTENANT_IMMORTAL_SEEDS[@]} + ${#LIEUTENANT_MORTAL_SEEDS[@]} (Lieutenant), \
+${#WE_IMMORTAL_SEEDS[@]} + ${#WE_MORTAL_SEEDS[@]} (We), $jobs at a time, $drawn, $which_build"
 echo "  logs -> $out"
 
 # The seeds that draw: the first $ui of the set as it is played below (immortal first, then mortal).
@@ -133,8 +137,9 @@ play_one() {
   local character=bureaucrat; [[ $body == witch-* ]] && character=hedge_witch
   [[ $body == apprentice-* ]] && character=sorcerers_apprentice
   [[ $body == lieutenant-* ]] && character=lieutenant
+  [[ $body == we-* ]] && character=we
   local ui=""
-  [[ $body != witch-* && $body != apprentice-* && $body != lieutenant-* && $GOLDEN_DRAWN == *" $seed "* ]] && ui="--sim-ui"
+  [[ $body != witch-* && $body != apprentice-* && $body != lieutenant-* && $body != we-* && $GOLDEN_DRAWN == *" $seed "* ]] && ui="--sim-ui"
   local started; started=$(date +%s.%N)
   # shellcheck disable=SC2086
   # Who plays is NAMED, never rolled: a rolled character would change the runs whenever the roster grows.
@@ -193,6 +198,8 @@ else
   for seed in "${APPRENTICE_MORTAL_SEEDS[@]}";   do echo "$seed apprentice-mortal";   done
   for seed in "${LIEUTENANT_IMMORTAL_SEEDS[@]}"; do echo "$seed lieutenant-immortal"; done
   for seed in "${LIEUTENANT_MORTAL_SEEDS[@]}";   do echo "$seed lieutenant-mortal";   done
+  for seed in "${WE_IMMORTAL_SEEDS[@]}"; do echo "$seed we-immortal"; done
+  for seed in "${WE_MORTAL_SEEDS[@]}";   do echo "$seed we-mortal";   done
 } | xargs -P "$jobs" -L1 bash -c 'play_one "$@"' _ > "$out/played.raw"
 fi
 
