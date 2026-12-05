@@ -96,7 +96,7 @@ public partial class CreditsPanel : PanelContainer
     [
         new("Map symbols", "Lorc and Delapouite — game-icons.net", By3, "https://game-icons.net",
             "eight silhouettes on the map's room tokens, and the shield beside a block number"),
-        new("Relic icons", "Lorc, Delapouite, Willdabeast, Caro Asercion, GeneralAce135, Sbed, Lucas, Skoll and Andy Meneely — game-icons.net", By3,
+        new("Relic icons", "Lorc, Delapouite, Willdabeast, Caro Asercion, GeneralAce135, Sbed, Lucas, Skoll, DarkZaitzev and Andy Meneely — game-icons.net", By3,
             "https://game-icons.net",
             "the relics' pictures, recoloured; assets/art/relics/icons/LICENSE.txt names each one"),
         new("700+ RPG Icons", "Lorc — OpenGameArt", By3, "https://opengameart.org/content/700-rpg-icons",

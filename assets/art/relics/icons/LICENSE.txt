@@ -1,5 +1,6 @@
 The relic pictures next to this folder (../<relic id>.png) are made by make_relic_icons.py from the sources in
-src/, chosen by the user on 2026-11-22 (boss and event relics on 2026-11-30).
+src/, chosen by the user on 2026-11-22 (boss and event relics on 2026-11-30, the four rebuilt characters' relics on
+2026-12-05).
 
 Licence of the game-icons.net and OpenGameArt sources: CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
 game-icons.net: https://game-icons.net (repository github.com/game-icons/icons).
@@ -13,6 +14,7 @@ inked red. Four pictures put two sources together, add a Roman numeral or take o
   acquittal_scarab                   Acquittal Scarab               "scarab-beetle" by lorc  https://game-icons.net/1x1/lorc/scarab-beetle.html
   alms_basin                         Alms Basin                     "berries-bowl" by delapouite  https://game-icons.net/1x1/delapouite/berries-bowl.html
   antway_marker                      Antway Marker                  "ant" by delapouite  https://game-icons.net/1x1/delapouite/ant.html
+  apothecarys_scale                  Apothecary's Scale             "kitchen-scale" by delapouite  https://game-icons.net/1x1/delapouite/kitchen-scale.html
   apprentices_whetstone              Apprentice's Whetstone         "stone-block" by lorc  https://game-icons.net/1x1/lorc/stone-block.html
   ash_pan                            Ash Pan                        "saucepan" by caro-asercion  https://game-icons.net/1x1/caro-asercion/saucepan.html
   ashen_wax_knife                    Ashen Wax Knife                "scalpel" by lorc  https://game-icons.net/1x1/lorc/scalpel.html
@@ -23,6 +25,7 @@ inked red. Four pictures put two sources together, add a Roman numeral or take o
   bent_auction_gavel                 Bent Auction Gavel             "banging-gavel" by delapouite  https://game-icons.net/1x1/delapouite/banging-gavel.html
   better_chair_cushion               Better Chair Cushion           "armchair" by caro-asercion  https://game-icons.net/1x1/caro-asercion/armchair.html
   binders_awl                        Binder's Awl                   "chisel" by delapouite  https://game-icons.net/1x1/delapouite/chisel.html
+  black_cats_collar                  Black Cat's Collar             "cat" by lorc  https://game-icons.net/1x1/lorc/cat.html
   black_flood_vessel                 Black Flood Vessel             "column-vase" by delapouite  https://game-icons.net/1x1/delapouite/column-vase.html
   black_granary_key                  Black Granary Key              "millenium-key" by delapouite  https://game-icons.net/1x1/delapouite/millenium-key.html
   blackthorn_brooch                  Blackthorn Brooch              "barbed-coil" by lorc  https://game-icons.net/1x1/lorc/barbed-coil.html
@@ -31,7 +34,9 @@ inked red. Four pictures put two sources together, add a Roman numeral or take o
   blank_folio                        Blank Folio                    "book-cover" by delapouite  https://game-icons.net/1x1/delapouite/book-cover.html
   blank_line_black_book              Black Book                     "book-cover" by lorc  https://game-icons.net/1x1/lorc/book-cover.html
   blood_price_token                  Blood-Price Token              "drop" by lorc  https://game-icons.net/1x1/lorc/drop.html
+  blood_pudding                      Blood Pudding                  "sliced-sausage" by delapouite  https://game-icons.net/1x1/delapouite/sliced-sausage.html
   blood_stamped_bond                 Blood-Stamped Bond             "stabbed-note" by delapouite  https://game-icons.net/1x1/delapouite/stabbed-note.html
+  bone_strainer                      Bone Strainer                  "funnel" by delapouite  https://game-icons.net/1x1/delapouite/funnel.html
   borrowed_minute                    Borrowed Minute                "stopwatch" by skoll  https://game-icons.net/1x1/skoll/stopwatch.html
   boundary_tally                     Boundary Tally                 "stakes-fence" by delapouite  https://game-icons.net/1x1/delapouite/stakes-fence.html
   bounty_hook                        Bounty Hook                    "meat-hook" by lorc  https://game-icons.net/1x1/lorc/meat-hook.html
@@ -40,6 +45,23 @@ inked red. Four pictures put two sources together, add a Roman numeral or take o
   broken_granary_seal                Granary Seal                   "granary" by delapouite  https://game-icons.net/1x1/delapouite/granary.html
   broken_royal_weight                Broken Royal Weight            "anvil-impact" by lorc  https://game-icons.net/1x1/lorc/anvil-impact.html
   bruise_cup                         Bruise Cup                     "pouring-chalice" by lorc  https://game-icons.net/1x1/lorc/pouring-chalice.html
+  bu_relic_blotting_sand             Blotting Sand                  "sandstorm" by delapouite  https://game-icons.net/1x1/delapouite/sandstorm.html
+  bu_relic_burn_bag                  Burn Bag                       "paper-bag-crumpled" by caro-asercion  https://game-icons.net/1x1/caro-asercion/paper-bag-crumpled.html
+  bu_relic_carbon_paper              Carbon Paper                   "files" by delapouite  https://game-icons.net/1x1/delapouite/files.html
+  bu_relic_clerks_bonus              Clerk's Bonus                  "cash" by lorc  https://game-icons.net/1x1/lorc/cash.html
+  bu_relic_dead_letter_box           Dead Letter Box                "mailbox" by delapouite  https://game-icons.net/1x1/delapouite/mailbox.html
+  bu_relic_double_entry              Double Entry                   "doubled" by sbed  https://game-icons.net/1x1/sbed/doubled.html
+  bu_relic_ear_trumpet               Ear Trumpet                    "acoustic-megaphone" by delapouite  https://game-icons.net/1x1/delapouite/acoustic-megaphone.html
+  bu_relic_express_lane              Express Lane                   "fast-arrow" by lorc  https://game-icons.net/1x1/lorc/fast-arrow.html
+  bu_relic_inkstand                  Inkstand                       "drink-me" by lorc  https://game-icons.net/1x1/lorc/drink-me.html
+  bu_relic_lead_seal                 Lead Seal                      "medal-skull" by lorc  https://game-icons.net/1x1/lorc/medal-skull.html
+  bu_relic_letter_opener             Letter Opener                  "curvy-knife" by lorc  https://game-icons.net/1x1/lorc/curvy-knife.html
+  bu_relic_night_porter              Night Porter                   "lantern" by lorc  https://game-icons.net/1x1/lorc/lantern.html
+  bu_relic_pending_tray              Pending Tray                   "paper-tray" by delapouite  https://game-icons.net/1x1/delapouite/paper-tray.html
+  bu_relic_seal_press                Seal Press                     "clamp" by delapouite  https://game-icons.net/1x1/delapouite/clamp.html
+  bu_relic_signet_ring               Signet Ring                    "engagement-ring" by lorc  https://game-icons.net/1x1/lorc/engagement-ring.html
+  bu_relic_ticket_roll               Ticket Roll                    "film-spool" by delapouite  https://game-icons.net/1x1/delapouite/film-spool.html
+  bu_relic_witness_box               Witness Box                    "tribunal-jury" by delapouite  https://game-icons.net/1x1/delapouite/tribunal-jury.html
   canopic_cabinet                    Canopic Cabinet                "egyptian-urns" by delapouite  https://game-icons.net/1x1/delapouite/egyptian-urns.html
   carved_bone_buckle                 Carved Bone Buckle             "belt" by lucasms  https://game-icons.net/1x1/lucasms/belt.html
   case_that_climbed                  Docket Clip                    "alligator-clip" by lorc  https://game-icons.net/1x1/lorc/alligator-clip.html
@@ -62,10 +84,12 @@ inked red. Four pictures put two sources together, add a Roman numeral or take o
   countersealed_ring_of_passage      Countersealed Ring of Passage  "globe-ring" by delapouite  https://game-icons.net/1x1/delapouite/globe-ring.html
   countersealed_ring_of_restraint    Countersealed Ring of Restraint "frozen-ring" by delapouite  https://game-icons.net/1x1/delapouite/frozen-ring.html
   cracked_bell_lip                   Bell Shard                     "broken-pottery" by delapouite  https://game-icons.net/1x1/delapouite/broken-pottery.html
+  cracked_cauldron                   Cracked Cauldron               "cauldron" by darkzaitzev  https://game-icons.net/1x1/darkzaitzev/cauldron.html
   crooked_display_case               Crooked Display Case           "trophies-shelf" by delapouite  https://game-icons.net/1x1/delapouite/trophies-shelf.html
   crooked_plumb_line                 Crooked Plumb Line             "water-diviner-stick" by delapouite  https://game-icons.net/1x1/delapouite/water-diviner-stick.html
   crossed_out_map                    Crossed-Out Map                "treasure-map" by lorc  https://game-icons.net/1x1/lorc/treasure-map.html
   crown_of_the_three_names           Crown of the Three Names       "crown" by lorc  https://game-icons.net/1x1/lorc/crown.html
+  crows_toe                          Crow's Toe                     "claw" by sbed  https://game-icons.net/1x1/sbed/claw.html
   cup_of_the_lowest_mark             Cup of the Lowest Mark         "rolling-dice-cup" by delapouite  https://game-icons.net/1x1/delapouite/rolling-dice-cup.html
   custody_shackle                    Custody Shackle                "crossed-chains" by lorc  https://game-icons.net/1x1/lorc/crossed-chains.html
   cut_corvee_rope                    Cut Rope                       "knot" by delapouite  https://game-icons.net/1x1/delapouite/knot.html with "scissors" by lorc  https://game-icons.net/1x1/lorc/scissors.html (make_combos.py)
@@ -82,14 +106,19 @@ inked red. Four pictures put two sources together, add a Roman numeral or take o
   eternal_cartouche                  Eternal Cartouche              "hieroglyph-y" by delapouite  https://game-icons.net/1x1/delapouite/hieroglyph-y.html
   execution_seal_shard               Execution Seal-Shard           "crystal-shine" by lorc  https://game-icons.net/1x1/lorc/crystal-shine.html
   executioners_measure               Executioner's Measure          "measure-tape" by delapouite  https://game-icons.net/1x1/delapouite/measure-tape.html
+  false_bottom_pot                   False-Bottom Pot               "cooking-pot" by delapouite  https://game-icons.net/1x1/delapouite/cooking-pot.html
   feather_of_perfect_measure         Feather of Perfect Measure     "two-feathers" by lorc  https://game-icons.net/1x1/lorc/two-feathers.html
   five_notch_bead                    Five-Notch Bead                "tally-mark-5" by delapouite  https://game-icons.net/1x1/delapouite/tally-mark-5.html
   flood_reckoning_crown              Flood-Reckoning Crown          "deshret-red-crown" by delapouite  https://game-icons.net/1x1/delapouite/deshret-red-crown.html
+  found_button                       Found Button                   "shirt-button" by delapouite  https://game-icons.net/1x1/delapouite/shirt-button.html
   funerary_linen_coil                Funerary Linen Coil            "bandaged" by lorc  https://game-icons.net/1x1/lorc/bandaged.html
   gate_chain_counterweight           Gate Weight                    "weight-crush" by sbed  https://game-icons.net/1x1/sbed/weight-crush.html, hung on "pulley-hook" by delapouite  https://game-icons.net/1x1/delapouite/pulley-hook.html (make_combos.py)
   granary_reserve_seal               Granary Reserve Seal           "grain" by delapouite  https://game-icons.net/1x1/delapouite/grain.html
+  grandams_ember                     Grandam's Ember                "burning-embers" by lorc  https://game-icons.net/1x1/lorc/burning-embers.html
   grave_coin                         Grave Coin                     "token" by delapouite  https://game-icons.net/1x1/delapouite/token.html
+  greasy_ladle                       Greasy Ladle                   "ladle" by delapouite  https://game-icons.net/1x1/delapouite/ladle.html
   guest_right_brooch                 Guest-Right Brooch             "heart-earrings" by delapouite  https://game-icons.net/1x1/delapouite/heart-earrings.html, one earring of the pair (make_combos.py)
+  hag_stone                          Hag Stone                      "rock" by lorc  https://game-icons.net/1x1/lorc/rock.html
   head_of_the_line                   Notched Bark                   "half-log" by delapouite  https://game-icons.net/1x1/delapouite/half-log.html
   heart_lighter_than_the_feather     Light Heart                    "heart-wings" by delapouite  https://game-icons.net/1x1/delapouite/heart-wings.html
   hollow_court_token                 Hollow-Court Token             "tree-door" by delapouite  https://game-icons.net/1x1/delapouite/tree-door.html
@@ -106,6 +135,7 @@ inked red. Four pictures put two sources together, add a Roman numeral or take o
   inverted_sealstone                 Inverted Sealstone             "nested-eclipses" by lorc  https://game-icons.net/1x1/lorc/nested-eclipses.html
   iron_astrolabe                     Iron Astrolabe                 "astrolabe" by caro-asercion  https://game-icons.net/1x1/caro-asercion/astrolabe.html
   iron_prayer_bead                   Iron Prayer Bead               "prayer-beads" by delapouite  https://game-icons.net/1x1/delapouite/prayer-beads.html
+  iron_trivet                        Iron Trivet                    "fireplace" by delapouite  https://game-icons.net/1x1/delapouite/fireplace.html
   ivory_number_disc                  Ivory Number Disc              "stone-sphere" by lorc  https://game-icons.net/1x1/lorc/stone-sphere.html
   jar_of_borrowed_breath             Jar of Borrowed Breath         "skull-in-jar" by lorc  https://game-icons.net/1x1/lorc/skull-in-jar.html
   lamp_thiefs_wick                   Stolen Wick                    "candle-light" by lorc  https://game-icons.net/1x1/lorc/candle-light.html
@@ -134,6 +164,7 @@ inked red. Four pictures put two sources together, add a Roman numeral or take o
   lt_relic_torn_standard             Torn Standard                  icon 8_81 of "700+ RPG Icons" by Lorc  https://opengameart.org/content/700-rpg-icons
   lt_relic_warrant_cord              Warrant Cord                   "rope-coil" by delapouite  https://game-icons.net/1x1/delapouite/rope-coil.html
   lt_relic_worn_epaulette            Order of the Day               "scroll-unfurled" by lorc  https://game-icons.net/1x1/lorc/scroll-unfurled.html
+  mandrake_root                      Mandrake Root                  "root-tip" by lorc  https://game-icons.net/1x1/lorc/root-tip.html
   margin_of_appeal                   Margin of Appeal               "quill" by lorc  https://game-icons.net/1x1/lorc/quill.html
   master_release_key                 Master Release Key             "boss-key" by delapouite  https://game-icons.net/1x1/delapouite/boss-key.html
   mended_thread                      Mended Silk                    "yarn" by delapouite  https://game-icons.net/1x1/delapouite/yarn.html
@@ -146,6 +177,7 @@ inked red. Four pictures put two sources together, add a Roman numeral or take o
   originality_stamp                  Originality Stamp              "post-stamp" by delapouite  https://game-icons.net/1x1/delapouite/post-stamp.html
   overseers_linen_shears             Linen Shears                   "shears" by delapouite  https://game-icons.net/1x1/delapouite/shears.html
   palimpsest_reed                    Palimpsest Reed                "papyrus" by delapouite  https://game-icons.net/1x1/delapouite/papyrus.html
+  passing_bell                       Passing Bell                   "windchimes" by caro-asercion  https://game-icons.net/1x1/caro-asercion/windchimes.html
   pawnbrokers_loupe                  Pawnbroker's Loupe             "spyglass" by lorc  https://game-icons.net/1x1/lorc/spyglass.html
   petition_chisel                    Petition Chisel                "stone-spear" by lorc  https://game-icons.net/1x1/lorc/stone-spear.html
   pre_approved_antler_tine           Antler Tine                    "stag-head" by lorc  https://game-icons.net/1x1/lorc/stag-head.html
@@ -169,6 +201,7 @@ inked red. Four pictures put two sources together, add a Roman numeral or take o
   road_claim_token                   Road-Claim Token               "mountain-road" by delapouite  https://game-icons.net/1x1/delapouite/mountain-road.html
   roller_pin_of_the_stacks           Stack Roller                   "dough-roller" by delapouite  https://game-icons.net/1x1/delapouite/dough-roller.html
   rootbound_walking_staff            Rootbound Walking Staff        "shepherds-crook" by generalace135  https://game-icons.net/1x1/generalace135/shepherds-crook.html
+  rowan_pin                          Rowan Pin                      "pin" by delapouite  https://game-icons.net/1x1/delapouite/pin.html
   royal_grace_cup                    Royal Grace Cup                "jeweled-chalice" by lorc  https://game-icons.net/1x1/lorc/jeweled-chalice.html
   rushlight                          Rushlight                      "candle-holder" by lorc  https://game-icons.net/1x1/lorc/candle-holder.html
   sekhmets_claw                      Sekhmet's Claw                 icon 8_77 of "700+ RPG Icons" by Lorc  https://opengameart.org/content/700-rpg-icons
@@ -179,6 +212,7 @@ inked red. Four pictures put two sources together, add a Roman numeral or take o
   sluice_gate_of_the_two_lands       Sluice Gate of the Two Lands   "dam" by delapouite  https://game-icons.net/1x1/delapouite/dam.html
   sootglass_lens                     Sootglass Lens                 "microscope-lens" by lorc  https://game-icons.net/1x1/lorc/microscope-lens.html
   stamped_expedition_writ            Stamped Expedition Writ        "scroll-quill" by delapouite  https://game-icons.net/1x1/delapouite/scroll-quill.html
+  stock_bone                         Stock Bone                     "broken-bone" by lorc  https://game-icons.net/1x1/lorc/broken-bone.html
   strip_of_censoring_ink             Censor's Strip                 "bandage-roll" by lorc  https://game-icons.net/1x1/lorc/bandage-roll.html
   sun_warmed_waystone                Sun-Warmed Waystone            "menhir" by delapouite  https://game-icons.net/1x1/delapouite/menhir.html
   survey_cairn                       Survey Cairn                   "stone-stack" by delapouite  https://game-icons.net/1x1/delapouite/stone-stack.html
@@ -189,6 +223,7 @@ inked red. Four pictures put two sources together, add a Roman numeral or take o
   the_third_ending                   Third Obituary                 "tombstone" by lorc  https://game-icons.net/1x1/lorc/tombstone.html, a Roman III added (make_combos.py)
   thorn_chosen_from_three            Three Thorns                   "triple-needle" by lorc  https://game-icons.net/1x1/lorc/triple-needle.html
   thorn_crowned_reliquary            Thorn-Crowned Reliquary        "star-altar" by delapouite  https://game-icons.net/1x1/delapouite/star-altar.html
+  three_knot_cord                    Three-Knot Cord                "wool" by delapouite  https://game-icons.net/1x1/delapouite/wool.html
   threshold_ward                     Threshold Ward                 "doorway" by lorc  https://game-icons.net/1x1/lorc/doorway.html
   thrice_struck_appointment          Appointment Card               "ticket" by delapouite  https://game-icons.net/1x1/delapouite/ticket.html
   tinder_pouch                       Tinder Pouch                   "powder-bag" by delapouite  https://game-icons.net/1x1/delapouite/powder-bag.html
@@ -202,5 +237,46 @@ inked red. Four pictures put two sources together, add a Roman numeral or take o
   unreturned_library_card            Unreturned Library Card        "key-card" by delapouite  https://game-icons.net/1x1/delapouite/key-card.html
   vow_bead                           Vow Bead                       "oyster-pearl" by delapouite  https://game-icons.net/1x1/delapouite/oyster-pearl.html
   warranty_tag                       Pawned Wedding Ring            "ring-box" by delapouite  https://game-icons.net/1x1/delapouite/ring-box.html
+  we_aspect_godblood                 Godblood                       "heart-drop" by lorc  https://game-icons.net/1x1/lorc/heart-drop.html
+  we_aspect_quickened                Quickened                      "heart-beats" by delapouite  https://game-icons.net/1x1/delapouite/heart-beats.html
+  we_aspect_we_ila                   Wê-ila                         "sun" by lorc  https://game-icons.net/1x1/lorc/sun.html
+  we_relic_blood_ledger              Blood Ledger                   "blood" by skoll  https://game-icons.net/1x1/skoll/blood.html
+  we_relic_bone_whistle              Bone Whistle                   "whistle" by delapouite  https://game-icons.net/1x1/delapouite/whistle.html
+  we_relic_clay_mask                 Clay Mask                      "cracked-mask" by lorc  https://game-icons.net/1x1/lorc/cracked-mask.html
+  we_relic_copper_fang               Copper Fang                    "fangs" by skoll  https://game-icons.net/1x1/skoll/fangs.html
+  we_relic_cracked_bowl              Cracked Bowl                   "dog-bowl" by delapouite  https://game-icons.net/1x1/delapouite/dog-bowl.html
+  we_relic_death_mask                Death-Mask                     "skull-mask" by lorc  https://game-icons.net/1x1/lorc/skull-mask.html
+  we_relic_funeral_bell              Funeral Bell                   "grave-flowers" by delapouite  https://game-icons.net/1x1/delapouite/grave-flowers.html
+  we_relic_gluttons_bowl             Glutton's Bowl                 "hot-meal" by delapouite  https://game-icons.net/1x1/delapouite/hot-meal.html
+  we_relic_great_wings               Great Wings                    "bat-wing" by lorc  https://game-icons.net/1x1/lorc/bat-wing.html
+  we_relic_hollow_bones              Hollow Bones                   "ribcage" by lorc  https://game-icons.net/1x1/lorc/ribcage.html
+  we_relic_iron_teeth                Iron Teeth                     "front-teeth" by lorc  https://game-icons.net/1x1/lorc/front-teeth.html
+  we_relic_mourning_veil             Mourning Veil                  "hooded-figure" by darkzaitzev  https://game-icons.net/1x1/darkzaitzev/hooded-figure.html
+  we_relic_night_perch               Night Perch                    "bat" by skoll  https://game-icons.net/1x1/skoll/bat.html
+  we_relic_owl_feather               Owl Feather                    "barn-owl" by caro-asercion  https://game-icons.net/1x1/caro-asercion/barn-owl.html
+  we_relic_potters_wheel             Potter's Wheel                 "painted-pottery" by delapouite  https://game-icons.net/1x1/delapouite/painted-pottery.html
+  we_relic_rams_horn_drum            Ram's-Horn Drum                "hunting-horn" by lorc  https://game-icons.net/1x1/lorc/hunting-horn.html
+  we_relic_reclaimed_blood           Reclaimed Blood                "heart-bottle" by lorc  https://game-icons.net/1x1/lorc/heart-bottle.html
+  we_relic_second_heart              Second Heart                   "opposite-hearts" by delapouite  https://game-icons.net/1x1/delapouite/opposite-hearts.html
+  we_relic_tablet_shard              Tablet Shard                   "clay-brick" by delapouite  https://game-icons.net/1x1/delapouite/clay-brick.html
   withheld_hourglass                 Withheld Hourglass             "empty-hourglass" by lorc  https://game-icons.net/1x1/lorc/empty-hourglass.html
   witness_slate                      Witness Slate                  "wax-tablet" by delapouite  https://game-icons.net/1x1/delapouite/wax-tablet.html
+  yesterdays_jar                     Yesterday's Jar                "cloth-jar" by delapouite  https://game-icons.net/1x1/delapouite/cloth-jar.html
+  zl_relic_bent_bristles             Bent Bristles                  "broom" by delapouite  https://game-icons.net/1x1/delapouite/broom.html
+  zl_relic_bristle_comb              Bristle Comb                   "comb" by lorc  https://game-icons.net/1x1/lorc/comb.html
+  zl_relic_coopers_hoop              Cooper's Hoop                  "cellar-barrels" by delapouite  https://game-icons.net/1x1/delapouite/cellar-barrels.html
+  zl_relic_dowsing_rod               Dowsing Rod                    "lunar-wand" by delapouite  https://game-icons.net/1x1/delapouite/lunar-wand.html
+  zl_relic_drain_grate               Drain Grate                    "whirlwind" by lorc  https://game-icons.net/1x1/lorc/whirlwind.html
+  zl_relic_floor_cloth               Floor Cloth                    "rolled-cloth" by delapouite  https://game-icons.net/1x1/delapouite/rolled-cloth.html
+  zl_relic_iron_bound_pail           Iron-Bound Pail                "full-wood-bucket" by delapouite  https://game-icons.net/1x1/delapouite/full-wood-bucket.html
+  zl_relic_lead_lined_pail           Lead-Lined Pail                "paint-bucket" by delapouite  https://game-icons.net/1x1/delapouite/paint-bucket.html
+  zl_relic_leaky_roof                Leaky Roof                     "leak" by delapouite  https://game-icons.net/1x1/delapouite/leak.html
+  zl_relic_masters_birch_binding     Master's Birch Binding         "birch-trees" by caro-asercion  https://game-icons.net/1x1/caro-asercion/birch-trees.html
+  zl_relic_masters_hourglass         Master's Hourglass             "extra-time" by delapouite  https://game-icons.net/1x1/delapouite/extra-time.html
+  zl_relic_oiled_handles             Oiled Handles                  "oil-can" by delapouite  https://game-icons.net/1x1/delapouite/oil-can.html
+  zl_relic_pump_handle               Pump Handle                    "manual-water-pump" by delapouite  https://game-icons.net/1x1/delapouite/manual-water-pump.html
+  zl_relic_rag_bag                   Rag Bag                        "bindle" by delapouite  https://game-icons.net/1x1/delapouite/bindle.html
+  zl_relic_rain_barrel               Rain Barrel                    "barrel" by delapouite  https://game-icons.net/1x1/delapouite/barrel.html
+  zl_relic_silver_ferrule            Silver Ferrule                 "corked-tube" by lorc  https://game-icons.net/1x1/lorc/corked-tube.html
+  zl_relic_soggy_grimoire            Soggy Grimoire                 "evil-book" by lorc  https://game-icons.net/1x1/lorc/evil-book.html
+  zl_relic_wash_copper               Wash Copper                    "pouring-pot" by delapouite  https://game-icons.net/1x1/delapouite/pouring-pot.html
