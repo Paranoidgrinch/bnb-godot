@@ -58,6 +58,7 @@ inked red. Four pictures put two sources together, add a Roman numeral or take o
   bu_relic_letter_opener             Letter Opener                  "curvy-knife" by lorc  https://game-icons.net/1x1/lorc/curvy-knife.html
   bu_relic_night_porter              Night Porter                   "lantern" by lorc  https://game-icons.net/1x1/lorc/lantern.html
   bu_relic_pending_tray              Pending Tray                   "paper-tray" by delapouite  https://game-icons.net/1x1/delapouite/paper-tray.html
+  bu_relic_rubber_stamp              Rubber Stamp                   "plunger" by delapouite  https://game-icons.net/1x1/delapouite/plunger.html
   bu_relic_seal_press                Seal Press                     "clamp" by delapouite  https://game-icons.net/1x1/delapouite/clamp.html
   bu_relic_signet_ring               Signet Ring                    "engagement-ring" by lorc  https://game-icons.net/1x1/lorc/engagement-ring.html
   bu_relic_ticket_roll               Ticket Roll                    "film-spool" by delapouite  https://game-icons.net/1x1/delapouite/film-spool.html
