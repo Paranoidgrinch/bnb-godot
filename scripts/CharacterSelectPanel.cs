@@ -11,8 +11,8 @@ public partial class CharacterSelectPanel : PanelContainer
     public const string OverlayName = "CharacterSelectOverlay";
     private const string QuestionName = "TutorialQuestion";
 
-    // The order they are earned in: the Lieutenant first, the Bureaucrat last.
-    private static readonly string[] Order = ["lieutenant", "sorcerers_apprentice", "hedge_witch", "bureaucrat"];
+    // The order they are earned in: the Lieutenant first, Wê last.
+    private static readonly string[] Order = ["lieutenant", "sorcerers_apprentice", "hedge_witch", "bureaucrat", "we"];
 
     private readonly GameHost _host;
     private readonly Action<string> _onRun;
@@ -88,7 +88,8 @@ public partial class CharacterSelectPanel : PanelContainer
     {
         var presentation = _host.Blueprint.Presentation.Characters.GetValueOrDefault(character.Id);
         var selected = _selected == character.Id;
-        var panel = new PanelContainer { Name = $"Character_{character.Id}", CustomMinimumSize = new Vector2(272, 350) };
+        // Five side by side in a 1280-wide window: 5 × 226 + 4 × 12 leaves the margins their room.
+        var panel = new PanelContainer { Name = $"Character_{character.Id}", CustomMinimumSize = new Vector2(226, 350) };
         panel.AddThemeStyleboxOverride("panel", open
             ? MoonvineTheme.WoodPanel(rim: selected)
             : MoonvineTheme.Panel(MoonvineTheme.BgPanelStrong, new Color(MoonvineTheme.TextMuted, 0.2f)));
@@ -106,7 +107,13 @@ public partial class CharacterSelectPanel : PanelContainer
                 MouseFilter = MouseFilterEnum.Ignore,
                 Modulate = open ? Colors.White : new Color(1, 1, 1, 0.3f),
             });
-        var name = new Label { Text = character.Start.HeroName ?? character.Id, HorizontalAlignment = HorizontalAlignment.Center };
+        var name = new Label
+        {
+            Text = character.Start.HeroName ?? character.Id,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            AutowrapMode = TextServer.AutowrapMode.WordSmart,
+            CustomMinimumSize = new Vector2(200, 0),
+        };
         name.AddThemeFontSizeOverride("font_size", 18);
         name.AddThemeColorOverride("font_color", open ? MoonvineTheme.Text : MoonvineTheme.TextMuted);
         column.AddChild(name);
@@ -116,7 +123,7 @@ public partial class CharacterSelectPanel : PanelContainer
             Text = open ? presentation?.FlavorText ?? "" : CharacterUnlocks.Hint(_host.Blueprint, character.Id),
             AutowrapMode = TextServer.AutowrapMode.WordSmart,
             HorizontalAlignment = HorizontalAlignment.Center,
-            CustomMinimumSize = new Vector2(240, 0),
+            CustomMinimumSize = new Vector2(200, 0),
         };
         words.AddThemeColorOverride("font_color", MoonvineTheme.TextMuted);
         column.AddChild(words);

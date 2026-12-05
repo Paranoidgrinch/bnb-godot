@@ -2974,7 +2974,28 @@ public partial class SessionScreen : Control
         // …and the Recipe Book: a Hidden Recipe brewed for the first time is news (RecipeBook.Observe).
         if (RecipeBook.Observe(Play, GameHost.Instance.Blueprint) is { } recipe)
             Toast($"NEW RECIPE DISCOVERED — {recipe}");
+        AnnounceAspect(session);
         CoachAfterDraw(session);
+    }
+
+    // Wê's Aspects arrive as relics his Reclaimed Blood grants after a fight, with no reward screen to show them: a new
+    // one is news. The first look at a session only learns what is already there (a resumed run announces nothing).
+    private InteractiveRunSession? _aspectSession;
+    private readonly HashSet<string> _aspectsSeen = [];
+
+    private void AnnounceAspect(InteractiveRunSession session)
+    {
+        var aspects = session.Run.Relics.Where(r => r.Id.Value.StartsWith("we_aspect_", StringComparison.Ordinal)).ToList();
+        var fresh = !ReferenceEquals(_aspectSession, session);
+        if (fresh)
+        {
+            _aspectSession = session;
+            _aspectsSeen.Clear();
+        }
+        foreach (var aspect in aspects)
+            if (_aspectsSeen.Add(aspect.Id.Value) && !fresh)
+                Toast($"NEW ASPECT — {aspect.Definition.DisplayName}. "
+                    + Glossary.Explain(GameHost.Instance.Blueprint.Presentation.Relics.GetValueOrDefault(aspect.Id.Value)?.FlavorText));
     }
 
     // WHERE THE PLAYER IS, told to the music. Asked on every redraw and not on transitions, because a
@@ -5021,9 +5042,20 @@ public partial class SessionScreen : Control
         Track(run.Health.Current, run.Health.Max, block: 0, width);
 
     private static Control HealthBar(CombatantState combatant, int width) =>
-        Track(combatant.Health.Current, combatant.Health.Max, Block(combatant), width);
+        Track(combatant.Health.Current, combatant.Health.Max, Block(combatant), width, Segments(combatant));
 
-    private static Control Track(int current, int max, int block, int width)
+    // Segmented health (Wê's bats, Core HealthSegments): the stacks of every status the document tags
+    // health_segments. Read off the blueprint, since a bar is drawn from the combatant alone.
+    private static HashSet<string>? _segmentStatuses;
+
+    private static int Segments(CombatantState combatant)
+    {
+        _segmentStatuses ??= [.. GameHost.Instance.Blueprint.Statuses
+            .Where(st => st.Tags.Contains(StandardCombatIds.HealthSegmentsTag.value)).Select(st => st.Id)];
+        return combatant.Statuses.Where(st => _segmentStatuses.Contains(st.DefinitionId.value)).Sum(st => st.Stacks);
+    }
+
+    private static Control Track(int current, int max, int block, int width, int segments = 0)
     {
         var holder = new Control { CustomMinimumSize = new Vector2(width, 22) };
         // A health bar is a MAGNITUDE, not an alert, so it is allowed the red the warnings gave up: blood
@@ -5053,9 +5085,22 @@ public partial class SessionScreen : Control
             edge.OffsetBottom = 1;   // one pixel tall; the anchors give the width (a Size here only warned)
             plate.AddChild(edge);
         }
+        // The bats: a thin line at every bound between two of them, so the front bat and what one hit can take
+        // are read straight off the bar.
+        if (segments > 1 && max > 0)
+            for (var k = 1; k < segments; k++)
+            {
+                var divider = new ColorRect { Color = MoonvineTheme.Bg, MouseFilter = MouseFilterEnum.Ignore };
+                divider.SetAnchorsPreset(LayoutPreset.LeftWide);
+                divider.AnchorLeft = divider.AnchorRight = (float)HealthSegments.Bound(k, max, segments) / max;
+                divider.OffsetLeft = -1;
+                divider.OffsetRight = 1;
+                holder.AddChild(divider);
+            }
+        var bats = segments > 0 ? $"   {HealthSegments.Living(current, max, segments)}/{segments} bats" : "";
         var label = new Label
         {
-            Text = $"{current}/{max}" + (block > 0 ? $"   Block {block}" : ""),
+            Text = $"{current}/{max}" + bats + (block > 0 ? $"   Block {block}" : ""),
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center,
         };
@@ -5797,6 +5842,9 @@ public partial class SessionScreen : Control
                 VerticalAlignment = VerticalAlignment.Center,
             });
 
+        if (ReclaimedBloodLine(run) is { } blood)
+            _hud.AddChild(blood);
+
         // In a fight the inventory is a button under the hand; between rooms there is no hand, so it is here.
         if (inFight)
             return;
@@ -5808,6 +5856,26 @@ public partial class SessionScreen : Control
         };
         inventory.Pressed += ToggleInventory;
         _hud.AddChild(inventory);
+    }
+
+    // Wê's Reclaimed Blood (bnb-content We/WeRelics): the Surplus his fights banked, 10 drops to one, and the
+    // threshold of the next Aspect, both run counters the content keeps. Shown only while he holds the relic.
+    private static Label? ReclaimedBloodLine(RunState run)
+    {
+        if (!run.Relics.Any(r => r.Id.Value == "we_relic_reclaimed_blood"))
+            return null;
+        string Blood(int drops) => $"{drops / 10}.{drops % 10}";
+        var drops = run.GetCounter(new RunCounterId("we_blood_drops"));
+        var next = run.GetCounter(new RunCounterId("we_next_aspect"));
+        var aspects = run.GetCounter(new RunCounterId("we_aspect"));
+        return new Label
+        {
+            Text = $"Reclaimed Blood: {Blood(drops)}" + (next > 0 ? $" / {Blood(next)}" : ""),
+            VerticalAlignment = VerticalAlignment.Center,
+            TooltipText = next > 0
+                ? $"Surplus left after a fight is banked here (10 Surplus = 1). At {Blood(next)} you take your next Aspect."
+                : aspects >= 3 ? "All three Aspects taken." : "Surplus left after a fight is banked here (10 Surplus = 1).",
+        };
     }
 
     private const int BarTileSize = 24;

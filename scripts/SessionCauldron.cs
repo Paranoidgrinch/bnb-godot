@@ -39,7 +39,7 @@ public partial class SessionScreen
             var name = GameHost.Instance.Blueprint.Cards.FirstOrDefault(c => c.Id == action.value)?.NameKey ?? action.value;
             var button = new Button
             {
-                Text = $"{name} ({cost}⚡)",
+                Text = action.value == TakeWingAction ? TakeWingLabel(combat, name) : $"{name} ({cost}⚡)",
                 Name = $"Action_{action.value}",
                 Disabled = !combat.CanUse(action, target),
                 TooltipText = GameHost.Instance.Blueprint.Presentation.Cards.GetValueOrDefault(action.value)?.FlavorText ?? "",
@@ -60,6 +60,18 @@ public partial class SessionScreen
         }
     }
 
+    // Wê's Take Wing (bnb-content We/WeKeywords): it costs Surplus, not Energy, so its button shows the pool and the
+    // price instead. The content keeps both as counters on him (we_wing_price, we_surplus_cap), so the button reads
+    // the rules' own numbers and never repeats their arithmetic.
+    private const string TakeWingAction = "we_take_wing";
+
+    private static string TakeWingLabel(ICombatView combat, string name)
+    {
+        var hero = combat.State.GetCombatant(combat.HeroId);
+        int Read(string counter) => hero.GetCounter(new CounterId(counter));
+        return $"{name} — Surplus {Read("we_surplus")}/{Read("we_surplus_cap")}, costs {Read("we_wing_price")}";
+    }
+
     private static string? WhyNot(ICombatView combat, CardDefinitionId action, int cost)
     {
         if (!combat.IsHeroTurn)
@@ -71,6 +83,10 @@ public partial class SessionScreen
             if (cookable == 0)
                 return "No card in your hand will go into the pot.";
         }
+        if (action.value == TakeWingAction)
+            return combat.State.GetCombatant(combat.HeroId).Statuses.Any(st => st.DefinitionId.value == "we_on_the_wing")
+                ? "You are already on the wing until your next turn."
+                : "Not enough Surplus: Feed beyond full HP to fill the pool.";
         if (combat.HeroEnergy < cost)
             return $"Costs {cost} Energy, you have {combat.HeroEnergy}."
                 + (action.value == CauldronAction ? " (Only the first card each turn is free.)" : "");
