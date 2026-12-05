@@ -1,5 +1,5 @@
 # THE GOLDEN RUN SET — what these runs did, so that making them faster can be proved harmless.
-# Recorded 2026-12-05T15:36:59+01:00 by tools/golden.sh --record. Re-record ONLY when a change to the GAME
+# Recorded 2026-12-05T17:17:26+01:00 by tools/golden.sh --record. Re-record ONLY when a change to the GAME
 # is intended, and say in the commit which lines moved and why.
 # 'seconds=' is stripped: the clock is meant to change. Timings at the bottom are informational.
 #
@@ -83,43 +83,43 @@ witch-mortal seed102   sim-fitness: policy=random seed=102 maps=v0.0.1 deepestAc
 witch-mortal seed102   sim-result: seed=102 maps=v0.0.1 result=Defeat acts=3 rooms=46 fights=28 hp=0/400 problems=0 error=none stopped because the run finished
 #
 # ── how long it took when recorded (informational, never compared) ──
-#time apprentice-immortal seed1     76.5 s
-#time apprentice-immortal seed2     48.4 s
+#time apprentice-immortal seed1     76.9 s
+#time apprentice-immortal seed2     48.7 s
 #time apprentice-immortal seed3     50.8 s
-#time apprentice-immortal seed4     46.7 s
-#time apprentice-mortal seed101   26.0 s
-#time apprentice-mortal seed102   24.7 s
-#time immortal seed1     246.5 s
-#time immortal seed10    25.6 s
-#time immortal seed11    53.4 s
-#time immortal seed12    86.4 s
-#time immortal seed2     27.2 s
-#time immortal seed3     74.6 s
-#time immortal seed4     67.1 s
-#time immortal seed5     76.3 s
-#time immortal seed6     66.7 s
-#time immortal seed7     87.6 s
-#time immortal seed8     30.7 s
-#time immortal seed9     72.8 s
-#time lieutenant-immortal seed1     79.6 s
-#time lieutenant-immortal seed2     78.9 s
-#time lieutenant-immortal seed3     56.3 s
-#time lieutenant-immortal seed4     92.0 s
-#time lieutenant-mortal seed101   26.9 s
-#time lieutenant-mortal seed102   20.9 s
-#time mortal seed101   24.8 s
-#time mortal seed102   20.5 s
-#time mortal seed103   21.1 s
-#time we-immortal seed1     40.1 s
-#time we-immortal seed2     61.8 s
-#time we-immortal seed3     26.0 s
-#time we-immortal seed4     29.8 s
+#time apprentice-immortal seed4     47.5 s
+#time apprentice-mortal seed101   26.3 s
+#time apprentice-mortal seed102   25.4 s
+#time immortal seed1     239.0 s
+#time immortal seed10    25.0 s
+#time immortal seed11    51.9 s
+#time immortal seed12    84.4 s
+#time immortal seed2     26.0 s
+#time immortal seed3     71.3 s
+#time immortal seed4     64.1 s
+#time immortal seed5     74.0 s
+#time immortal seed6     63.0 s
+#time immortal seed7     84.4 s
+#time immortal seed8     29.7 s
+#time immortal seed9     69.8 s
+#time lieutenant-immortal seed1     78.9 s
+#time lieutenant-immortal seed2     76.9 s
+#time lieutenant-immortal seed3     55.7 s
+#time lieutenant-immortal seed4     92.9 s
+#time lieutenant-mortal seed101   26.7 s
+#time lieutenant-mortal seed102   21.0 s
+#time mortal seed101   24.3 s
+#time mortal seed102   19.3 s
+#time mortal seed103   20.5 s
+#time we-immortal seed1     38.5 s
+#time we-immortal seed2     60.0 s
+#time we-immortal seed3     25.1 s
+#time we-immortal seed4     30.0 s
 #time we-mortal seed101   21.5 s
-#time we-mortal seed102   20.2 s
-#time witch-immortal seed1     89.1 s
-#time witch-immortal seed2     83.8 s
+#time we-mortal seed102   20.1 s
+#time witch-immortal seed1     88.3 s
+#time witch-immortal seed2     84.5 s
 #time witch-immortal seed3     95.8 s
-#time witch-immortal seed4     80.6 s
-#time witch-mortal seed101   46.4 s
-#time witch-mortal seed102   40.5 s
-# total run-seconds 2244.6 (wall clock depends on --jobs)
+#time witch-immortal seed4     81.1 s
+#time witch-mortal seed101   45.8 s
+#time witch-mortal seed102   40.9 s
+# total run-seconds 2206.0 (wall clock depends on --jobs)
