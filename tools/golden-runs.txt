@@ -1,125 +1,125 @@
 # THE GOLDEN RUN SET — what these runs did, so that making them faster can be proved harmless.
-# Recorded 2026-12-05T17:17:26+01:00 by tools/golden.sh --record. Re-record ONLY when a change to the GAME
+# Recorded 2026-12-08T14:17:02+01:00 by tools/golden.sh --record. Re-record ONLY when a change to the GAME
 # is intended, and say in the commit which lines moved and why.
 # 'seconds=' is stripped: the clock is meant to change. Timings at the bottom are informational.
 #
-apprentice-immortal seed1     sim-fitness: policy=random seed=1 maps=v0.0.1 deepestActBoss=5 damageTaken=6808 healed=5138 actBossDamage=1:168,2:832,3:3609,4:4949,5:6808 actBossHp=1:9858,2:9999,3:7320,4:10002,5:8329 rooms=71 result=Victory
-apprentice-immortal seed1     sim-result: seed=1 maps=v0.0.1 result=Victory acts=5 rooms=71 fights=47 hp=8139/10002 problems=0 error=none stopped because the run finished
-apprentice-immortal seed2     sim-fitness: policy=random seed=2 maps=v0.0.1 deepestActBoss=5 damageTaken=4772 healed=4025 actBossDamage=1:236,2:536,3:2379,4:3828,5:4772 actBossHp=1:9763,2:9699,3:9999,4:9779,5:9252 rooms=71 result=Victory
-apprentice-immortal seed2     sim-result: seed=2 maps=v0.0.1 result=Victory acts=5 rooms=71 fights=44 hp=8955/9999 problems=0 error=none stopped because the run finished
+apprentice-immortal seed1     sim-fitness: policy=random seed=1 maps=v0.0.1 deepestActBoss=5 damageTaken=3926 healed=2999 actBossDamage=1:177,2:791,3:1826,4:2812,5:3926 actBossHp=1:9849,2:9797,3:9533,4:9284,5:9072 rooms=71 result=Victory
+apprentice-immortal seed1     sim-result: seed=1 maps=v0.0.1 result=Victory acts=5 rooms=71 fights=46 hp=8922/9999 problems=0 error=none stopped because the run finished
+apprentice-immortal seed2     sim-fitness: policy=random seed=2 maps=v0.0.1 deepestActBoss=5 damageTaken=5397 healed=3954 actBossDamage=1:255,2:1041,3:2611,4:3730,5:5397 actBossHp=1:9999,2:9999,3:9543,4:9995,5:8556 rooms=71 result=Victory
+apprentice-immortal seed2     sim-result: seed=2 maps=v0.0.1 result=Victory acts=5 rooms=71 fights=43 hp=1443/9995 problems=0 error=none stopped because the run finished
 apprentice-immortal seed3     sim-fitness: policy=random seed=3 maps=v0.0.1 deepestActBoss=5 damageTaken=4733 healed=4276 actBossDamage=1:216,2:952,3:2873,4:4114,5:4733 actBossHp=1:9999,2:9999,3:9882,4:9095,5:9542 rooms=70 result=Defeat
 apprentice-immortal seed3     sim-result: seed=3 maps=v0.0.1 result=Defeat acts=5 rooms=70 fights=47 hp=0/9995 problems=0 error=none stopped because the run finished
-apprentice-immortal seed4     sim-fitness: policy=random seed=4 maps=v0.0.1 deepestActBoss=5 damageTaken=4873 healed=4485 actBossDamage=1:299,2:944,3:2484,4:4295,5:4873 actBossHp=1:9700,2:9947,3:8872,4:9999,5:9611 rooms=70 result=Defeat
+apprentice-immortal seed4     sim-fitness: policy=random seed=4 maps=v0.0.1 deepestActBoss=5 damageTaken=4870 healed=4482 actBossDamage=1:296,2:941,3:2481,4:4292,5:4870 actBossHp=1:9703,2:9947,3:8872,4:9999,5:9611 rooms=70 result=Defeat
 apprentice-immortal seed4     sim-result: seed=4 maps=v0.0.1 result=Defeat acts=5 rooms=70 fights=49 hp=0/9999 problems=0 error=none stopped because the run finished
-apprentice-mortal seed101   sim-fitness: policy=random seed=101 maps=v0.0.1 deepestActBoss=1 damageTaken=829 healed=484 actBossDamage=1:357 actBossHp=1:143 rooms=22 result=Defeat
-apprentice-mortal seed101   sim-result: seed=101 maps=v0.0.1 result=Defeat acts=2 rooms=22 fights=14 hp=0/400 problems=0 error=none stopped because the run finished
-apprentice-mortal seed102   sim-fitness: policy=random seed=102 maps=v0.0.1 deepestActBoss=1 damageTaken=656 healed=273 actBossDamage=1:186 actBossHp=1:214 rooms=26 result=Defeat
-apprentice-mortal seed102   sim-result: seed=102 maps=v0.0.1 result=Defeat acts=2 rooms=26 fights=14 hp=0/400 problems=0 error=none stopped because the run finished
-immortal seed1     sim-fitness: policy=random seed=1 maps=v0.0.1 deepestActBoss=5 damageTaken=7389 healed=6676 actBossDamage=1:209,2:1617,3:3912,4:6375,5:7389 actBossHp=1:9790,2:9999,3:8741,4:9055,5:9286 rooms=71 result=Victory
-immortal seed1     sim-result: seed=1 maps=v0.0.1 result=Victory acts=5 rooms=71 fights=49 hp=8932/9999 problems=0 error=none stopped because the run finished
+apprentice-mortal seed101   sim-fitness: policy=random seed=101 maps=v0.0.1 deepestActBoss=0 damageTaken=193 healed=0 actBossDamage= actBossHp= rooms=8 result=Defeat
+apprentice-mortal seed101   sim-result: seed=101 maps=v0.0.1 result=Defeat acts=1 rooms=8 fights=8 hp=0/400 problems=0 error=none stopped because the run finished
+apprentice-mortal seed102   sim-fitness: policy=random seed=102 maps=v0.0.1 deepestActBoss=2 damageTaken=1054 healed=689 actBossDamage=1:162,2:610 actBossHp=1:338,2:231 rooms=39 result=Defeat
+apprentice-mortal seed102   sim-result: seed=102 maps=v0.0.1 result=Defeat acts=3 rooms=39 fights=24 hp=0/400 problems=0 error=none stopped because the run finished
+immortal seed1     sim-fitness: policy=random seed=1 maps=v0.0.1 deepestActBoss=5 damageTaken=13020 healed=9464 actBossDamage=1:218,2:1046,3:3280,4:8726,5:13020 actBossHp=1:9999,2:9999,3:7806,4:9008,5:6443 rooms=71 result=Victory
+immortal seed1     sim-result: seed=1 maps=v0.0.1 result=Victory acts=5 rooms=71 fights=47 hp=5697/9993 problems=0 error=none stopped because the run finished
 immortal seed10    sim-fitness: policy=random seed=10 maps=v0.0.1 deepestActBoss=0 damageTaken=16 healed=0 actBossDamage= actBossHp= rooms=6 result=Ongoing
 immortal seed10    sim-result: seed=10 maps=v0.0.1 result=Ongoing acts=1 rooms=6 fights=3 hp=9983/9999 problems=0 error=none stopped because the fight at act 1 r5c1 (city_elite_delay_03) did not end in 100 turns
-immortal seed11    sim-fitness: policy=random seed=11 maps=v0.0.1 deepestActBoss=2 damageTaken=3283 healed=1477 actBossDamage=1:634,2:1465 actBossHp=1:9365,2:9362 rooms=45 result=Ongoing
-immortal seed11    sim-result: seed=11 maps=v0.0.1 result=Ongoing acts=3 rooms=45 fights=25 hp=8193/9999 problems=0 error=none stopped because the fight at act 3 r13c2 (green_docket_elite_great_toll_frog) did not end in 100 turns
-immortal seed12    sim-fitness: policy=random seed=12 maps=v0.0.1 deepestActBoss=5 damageTaken=7137 healed=7140 actBossDamage=1:550,2:2436,3:4583,4:6897,5:7137 actBossHp=1:9999,2:8842,3:7859,4:8322,5:10002 rooms=69 result=Ongoing
+immortal seed11    sim-fitness: policy=random seed=11 maps=v0.0.1 deepestActBoss=1 damageTaken=1775 healed=1269 actBossDamage=1:433 actBossHp=1:9999 rooms=24 result=Ongoing
+immortal seed11    sim-result: seed=11 maps=v0.0.1 result=Ongoing acts=2 rooms=24 fights=15 hp=9493/9999 problems=0 error=none stopped because the fight at act 2 r8c0 (archives_catalogue_duo_01) did not end in 100 turns
+immortal seed12    sim-fitness: policy=random seed=12 maps=v0.0.1 deepestActBoss=5 damageTaken=7141 healed=7144 actBossDamage=1:554,2:2440,3:4587,4:6901,5:7141 actBossHp=1:9999,2:8842,3:7859,4:8322,5:10002 rooms=69 result=Ongoing
 immortal seed12    sim-result: seed=12 maps=v0.0.1 result=Ongoing acts=5 rooms=69 fights=48 hp=10002/10002 problems=0 error=none stopped because the fight at act 5 r0c0 (act_5_inanna_mistress_of_the_eanna_ledger) did not end in 100 turns
-immortal seed2     sim-fitness: policy=random seed=2 maps=v0.0.1 deepestActBoss=1 damageTaken=668 healed=0 actBossDamage=1:668 actBossHp=1:9331 rooms=15 result=Ongoing
-immortal seed2     sim-result: seed=2 maps=v0.0.1 result=Ongoing acts=1 rooms=15 fights=10 hp=9331/9999 problems=0 error=none stopped because the fight at act 1 r14c0 (city_boss_01) did not end in 100 turns
-immortal seed3     sim-fitness: policy=random seed=3 maps=v0.0.1 deepestActBoss=5 damageTaken=9223 healed=8297 actBossDamage=1:546,2:1722,3:5719,4:8068,5:9223 actBossHp=1:9453,2:9542,3:8626,4:9999,5:9073 rooms=70 result=Defeat
+immortal seed2     sim-fitness: policy=random seed=2 maps=v0.0.1 deepestActBoss=5 damageTaken=11435 healed=5878 actBossDamage=1:740,2:1964,3:3832,4:5711,5:11435 actBossHp=1:9259,2:9125,3:9995,4:8958,5:4442 rooms=71 result=Victory
+immortal seed2     sim-result: seed=2 maps=v0.0.1 result=Victory acts=5 rooms=71 fights=47 hp=555/9995 problems=0 error=none stopped because the run finished
+immortal seed3     sim-fitness: policy=random seed=3 maps=v0.0.1 deepestActBoss=5 damageTaken=9299 healed=8297 actBossDamage=1:546,2:1722,3:5719,4:8068,5:9299 actBossHp=1:9453,2:9542,3:8626,4:9999,5:8997 rooms=70 result=Defeat
 immortal seed3     sim-result: seed=3 maps=v0.0.1 result=Defeat acts=5 rooms=70 fights=51 hp=0/9999 problems=0 error=none stopped because the run finished
-immortal seed4     sim-fitness: policy=random seed=4 maps=v0.0.1 deepestActBoss=5 damageTaken=7450 healed=7027 actBossDamage=1:1719,2:2787,3:4994,4:6759,5:7450 actBossHp=1:8280,2:9993,3:8103,4:9987,5:9576 rooms=70 result=Defeat
-immortal seed4     sim-result: seed=4 maps=v0.0.1 result=Defeat acts=5 rooms=70 fights=45 hp=0/9987 problems=0 error=none stopped because the run finished
-immortal seed5     sim-fitness: policy=random seed=5 maps=v0.0.1 deepestActBoss=3 damageTaken=5868 healed=4473 actBossDamage=1:327,2:1381,3:3845 actBossHp=1:9672,2:9356,3:7822 rooms=61 result=Ongoing
-immortal seed5     sim-result: seed=5 maps=v0.0.1 result=Ongoing acts=4 rooms=61 fights=43 hp=8604/9999 problems=0 error=none stopped because the fight at act 4 r12c0 (labyrinth_vaults_duo_01) did not end in 100 turns
-immortal seed6     sim-fitness: policy=random seed=6 maps=v0.0.1 deepestActBoss=5 damageTaken=7813 healed=7807 actBossDamage=1:436,2:1128,3:4475,4:6949,5:7813 actBossHp=1:9563,2:9999,3:8444,4:9391,5:9993 rooms=69 result=Defeat
-immortal seed6     sim-result: seed=6 maps=v0.0.1 result=Defeat acts=5 rooms=69 fights=45 hp=0/9993 problems=0 error=none stopped because the run finished
-immortal seed7     sim-fitness: policy=random seed=7 maps=v0.0.1 deepestActBoss=5 damageTaken=7450 healed=7450 actBossDamage=1:455,2:1628,3:3911,4:7213,5:7450 actBossHp=1:9544,2:9999,3:9999,4:7699,5:9999 rooms=69 result=Defeat
-immortal seed7     sim-result: seed=7 maps=v0.0.1 result=Defeat acts=5 rooms=69 fights=49 hp=0/9999 problems=0 error=none stopped because the run finished
-immortal seed8     sim-fitness: policy=random seed=8 maps=v0.0.1 deepestActBoss=1 damageTaken=358 healed=358 actBossDamage=1:358 actBossHp=1:9999 rooms=15 result=Ongoing
-immortal seed8     sim-result: seed=8 maps=v0.0.1 result=Ongoing acts=1 rooms=15 fights=8 hp=9999/9999 problems=0 error=none stopped because the fight at act 1 r14c0 (city_boss_04) did not end in 100 turns
-immortal seed9     sim-fitness: policy=random seed=9 maps=v0.0.1 deepestActBoss=5 damageTaken=16564 healed=6642 actBossDamage=1:160,2:1330,3:3706,4:6005,5:16564 actBossHp=1:9839,2:9999,3:8683,4:10003,5:77 rooms=70 result=Defeat
-immortal seed9     sim-result: seed=9 maps=v0.0.1 result=Defeat acts=5 rooms=70 fights=45 hp=0/10003 problems=0 error=none stopped because the run finished
-lieutenant-immortal seed1     sim-fitness: policy=random seed=1 maps=v0.0.1 deepestActBoss=5 damageTaken=6214 healed=4994 actBossDamage=1:302,2:1088,3:2683,4:4833,5:6214 actBossHp=1:9999,2:9688,3:8779,4:9102,5:8779 rooms=71 result=Victory
-lieutenant-immortal seed1     sim-result: seed=1 maps=v0.0.1 result=Victory acts=5 rooms=71 fights=44 hp=8505/9999 problems=0 error=none stopped because the run finished
-lieutenant-immortal seed2     sim-fitness: policy=random seed=2 maps=v0.0.1 deepestActBoss=5 damageTaken=9419 healed=3658 actBossDamage=1:279,2:795,3:2026,4:3475,5:9419 actBossHp=1:9720,2:9679,3:9995,4:9490,5:4238 rooms=71 result=Victory
-lieutenant-immortal seed2     sim-result: seed=2 maps=v0.0.1 result=Victory acts=5 rooms=71 fights=45 hp=999/9995 problems=0 error=none stopped because the run finished
+immortal seed4     sim-fitness: policy=random seed=4 maps=v0.0.1 deepestActBoss=5 damageTaken=7345 healed=7038 actBossDamage=1:1720,2:2788,3:4999,4:6803,5:7345 actBossHp=1:8279,2:9993,3:8099,4:9995,5:9692 rooms=70 result=Defeat
+immortal seed4     sim-result: seed=4 maps=v0.0.1 result=Defeat acts=5 rooms=70 fights=45 hp=0/9995 problems=0 error=none stopped because the run finished
+immortal seed5     sim-fitness: policy=random seed=5 maps=v0.0.1 deepestActBoss=5 damageTaken=15657 healed=6202 actBossDamage=1:340,2:1394,3:3637,4:6108,5:15657 actBossHp=1:9659,2:9356,3:8069,4:7868,5:544 rooms=70 result=Defeat
+immortal seed5     sim-result: seed=5 maps=v0.0.1 result=Defeat acts=5 rooms=70 fights=50 hp=0/9993 problems=0 error=none stopped because the run finished
+immortal seed6     sim-fitness: policy=random seed=6 maps=v0.0.1 deepestActBoss=5 damageTaken=6383 healed=6377 actBossDamage=1:436,2:1101,3:4407,4:6302,5:6383 actBossHp=1:9563,2:9999,3:9840,4:9199,5:9993 rooms=69 result=Defeat
+immortal seed6     sim-result: seed=6 maps=v0.0.1 result=Defeat acts=5 rooms=69 fights=44 hp=0/9993 problems=0 error=none stopped because the run finished
+immortal seed7     sim-fitness: policy=random seed=7 maps=v0.0.1 deepestActBoss=3 damageTaken=4069 healed=2377 actBossDamage=1:455,2:1628,3:4069 actBossHp=1:9544,2:9999,3:8307 rooms=48 result=Ongoing
+immortal seed7     sim-result: seed=7 maps=v0.0.1 result=Ongoing acts=3 rooms=48 fights=36 hp=8307/9999 problems=0 error=none stopped because the fight at act 3 r16c0 (green_docket_boss_the_answering_hill) did not end in 100 turns
+immortal seed8     sim-fitness: policy=random seed=8 maps=v0.0.1 deepestActBoss=5 damageTaken=15163 healed=5474 actBossDamage=1:293,2:2170,3:3986,4:5257,5:15163 actBossHp=1:9999,2:8809,3:9992,4:9491,5:310 rooms=71 result=Defeat
+immortal seed8     sim-result: seed=8 maps=v0.0.1 result=Defeat acts=5 rooms=71 fights=50 hp=0/9992 problems=0 error=none stopped because the run finished
+immortal seed9     sim-fitness: policy=random seed=9 maps=v0.0.1 deepestActBoss=3 damageTaken=3058 healed=2887 actBossDamage=1:146,2:855,3:2130 actBossHp=1:9853,2:9992,3:9206 rooms=53 result=Ongoing
+immortal seed9     sim-result: seed=9 maps=v0.0.1 result=Ongoing acts=4 rooms=53 fights=35 hp=9828/9992 problems=0 error=none stopped because the fight at act 4 r4c2 (labyrinth_elite_surveyor_of_the_errant_cord) did not end in 100 turns
+lieutenant-immortal seed1     sim-fitness: policy=random seed=1 maps=v0.0.1 deepestActBoss=5 damageTaken=9969 healed=5711 actBossDamage=1:342,2:1235,3:3004,4:5268,5:9969 actBossHp=1:9678,2:9772,3:9076,4:9999,5:5741 rooms=71 result=Victory
+lieutenant-immortal seed1     sim-result: seed=1 maps=v0.0.1 result=Victory acts=5 rooms=71 fights=50 hp=5064/9999 problems=0 error=none stopped because the run finished
+lieutenant-immortal seed2     sim-fitness: policy=random seed=2 maps=v0.0.1 deepestActBoss=5 damageTaken=6966 healed=4634 actBossDamage=1:205,2:1018,3:2948,4:4331,5:6966 actBossHp=1:9794,2:9494,3:9730,4:9986,5:7667 rooms=71 result=Victory
+lieutenant-immortal seed2     sim-result: seed=2 maps=v0.0.1 result=Victory acts=5 rooms=71 fights=43 hp=76/9986 problems=0 error=none stopped because the run finished
 lieutenant-immortal seed3     sim-fitness: policy=random seed=3 maps=v0.0.1 deepestActBoss=3 damageTaken=4223 healed=4223 actBossDamage=1:208,2:1522,3:4223 actBossHp=1:9999,2:9381,3:9999 rooms=48 result=Ongoing
 lieutenant-immortal seed3     sim-result: seed=3 maps=v0.0.1 result=Ongoing acts=3 rooms=48 fights=28 hp=9999/9999 problems=0 error=none stopped because the fight at act 3 r16c0 (green_docket_boss_the_answering_hill) did not end in 100 turns
-lieutenant-immortal seed4     sim-fitness: policy=random seed=4 maps=v0.0.1 deepestActBoss=5 damageTaken=9689 healed=6443 actBossDamage=1:266,2:1282,3:3614,4:6108,5:9689 actBossHp=1:9733,2:9999,3:9999,4:8429,5:6753 rooms=70 result=Defeat
-lieutenant-immortal seed4     sim-result: seed=4 maps=v0.0.1 result=Defeat acts=5 rooms=70 fights=50 hp=0/9989 problems=0 error=none stopped because the run finished
-lieutenant-mortal seed101   sim-fitness: policy=random seed=101 maps=v0.0.1 deepestActBoss=1 damageTaken=565 healed=458 actBossDamage=1:313 actBossHp=1:187 rooms=18 result=Defeat
-lieutenant-mortal seed101   sim-result: seed=101 maps=v0.0.1 result=Defeat acts=2 rooms=18 fights=13 hp=0/400 problems=0 error=none stopped because the run finished
-lieutenant-mortal seed102   sim-fitness: policy=random seed=102 maps=v0.0.1 deepestActBoss=0 damageTaken=217 healed=0 actBossDamage= actBossHp= rooms=9 result=Defeat
+lieutenant-immortal seed4     sim-fitness: policy=random seed=4 maps=v0.0.1 deepestActBoss=1 damageTaken=1130 healed=815 actBossDamage=1:584 actBossHp=1:9999 rooms=21 result=Ongoing
+lieutenant-immortal seed4     sim-result: seed=4 maps=v0.0.1 result=Ongoing acts=2 rooms=21 fights=15 hp=9684/9999 problems=0 error=none stopped because the fight at act 2 r5c1 (archives_annex_01) did not end in 100 turns
+lieutenant-mortal seed101   sim-fitness: policy=random seed=101 maps=v0.0.1 deepestActBoss=1 damageTaken=362 healed=100 actBossDamage=1:362 actBossHp=1:138 rooms=15 result=Defeat
+lieutenant-mortal seed101   sim-result: seed=101 maps=v0.0.1 result=Defeat acts=1 rooms=15 fights=10 hp=0/400 problems=0 error=none stopped because the run finished
+lieutenant-mortal seed102   sim-fitness: policy=random seed=102 maps=v0.0.1 deepestActBoss=0 damageTaken=221 healed=0 actBossDamage= actBossHp= rooms=9 result=Defeat
 lieutenant-mortal seed102   sim-result: seed=102 maps=v0.0.1 result=Defeat acts=1 rooms=9 fights=4 hp=0/400 problems=0 error=none stopped because the run finished
-mortal seed101   sim-fitness: policy=random seed=101 maps=v0.0.1 deepestActBoss=1 damageTaken=263 healed=8 actBossDamage=1:263 actBossHp=1:145 rooms=15 result=Defeat
-mortal seed101   sim-result: seed=101 maps=v0.0.1 result=Defeat acts=1 rooms=15 fights=9 hp=0/400 problems=0 error=none stopped because the run finished
+mortal seed101   sim-fitness: policy=random seed=101 maps=v0.0.1 deepestActBoss=1 damageTaken=186 healed=0 actBossDamage=1:186 actBossHp=1:214 rooms=15 result=Defeat
+mortal seed101   sim-result: seed=101 maps=v0.0.1 result=Defeat acts=1 rooms=15 fights=12 hp=0/400 problems=0 error=none stopped because the run finished
 mortal seed102   sim-fitness: policy=random seed=102 maps=v0.0.1 deepestActBoss=0 damageTaken=9 healed=0 actBossDamage= actBossHp= rooms=4 result=Defeat
 mortal seed102   sim-result: seed=102 maps=v0.0.1 result=Defeat acts=1 rooms=4 fights=2 hp=0/400 problems=0 error=none stopped because the run finished
-mortal seed103   sim-fitness: policy=random seed=103 maps=v0.0.1 deepestActBoss=1 damageTaken=182 healed=100 actBossDamage=1:182 actBossHp=1:318 rooms=15 result=Defeat
+mortal seed103   sim-fitness: policy=random seed=103 maps=v0.0.1 deepestActBoss=1 damageTaken=184 healed=100 actBossDamage=1:184 actBossHp=1:316 rooms=15 result=Defeat
 mortal seed103   sim-result: seed=103 maps=v0.0.1 result=Defeat acts=1 rooms=15 fights=10 hp=0/400 problems=0 error=none stopped because the run finished
-we-immortal seed1     sim-fitness: policy=random seed=1 maps=v0.0.1 deepestActBoss=2 damageTaken=21349 healed=11451 actBossDamage=1:605,2:9778 actBossHp=1:9394,2:3646 rooms=43 result=Defeat
-we-immortal seed1     sim-result: seed=1 maps=v0.0.1 result=Defeat acts=3 rooms=43 fights=32 hp=0/9999 problems=0 error=none stopped because the run finished
-we-immortal seed2     sim-fitness: policy=random seed=2 maps=v0.0.1 deepestActBoss=5 damageTaken=7480 healed=7480 actBossDamage=1:353,2:1706,3:3926,4:7009,5:7480 actBossHp=1:9999,2:9999,3:7933,4:9999,5:9999 rooms=69 result=Ongoing
-we-immortal seed2     sim-result: seed=2 maps=v0.0.1 result=Ongoing acts=5 rooms=69 fights=44 hp=9999/9999 problems=0 error=none stopped because the fight at act 5 r0c0 (act_5_inanna_mistress_of_the_eanna_ledger) did not end in 100 turns
+we-immortal seed1     sim-fitness: policy=random seed=1 maps=v0.0.1 deepestActBoss=1 damageTaken=588 healed=0 actBossDamage=1:588 actBossHp=1:9411 rooms=15 result=Ongoing
+we-immortal seed1     sim-result: seed=1 maps=v0.0.1 result=Ongoing acts=1 rooms=15 fights=10 hp=9411/9999 problems=0 error=none stopped because the fight at act 1 r14c0 (city_boss_03) did not end in 100 turns
+we-immortal seed2     sim-fitness: policy=random seed=2 maps=v0.0.1 deepestActBoss=3 damageTaken=24115 healed=16035 actBossDamage=1:313,2:1147,3:9577 actBossHp=1:9686,2:9395,3:4283 rooms=65 result=Ongoing
+we-immortal seed2     sim-result: seed=2 maps=v0.0.1 result=Ongoing acts=4 rooms=65 fights=40 hp=1919/9990 problems=0 error=none stopped because the fight at act 4 r16c0 (labyrinth_elite_keeper_of_the_thirty_six_decans) did not end in 100 turns
 we-immortal seed3     sim-fitness: policy=random seed=3 maps=v0.0.1 deepestActBoss=1 damageTaken=340 healed=0 actBossDamage=1:340 actBossHp=1:9659 rooms=15 result=Ongoing
 we-immortal seed3     sim-result: seed=3 maps=v0.0.1 result=Ongoing acts=1 rooms=15 fights=10 hp=9659/9999 problems=0 error=none stopped because the fight at act 1 r14c0 (city_boss_04) did not end in 100 turns
-we-immortal seed4     sim-fitness: policy=random seed=4 maps=v0.0.1 deepestActBoss=2 damageTaken=21110 healed=11504 actBossDamage=1:230,2:9349 actBossHp=1:9999,2:3491 rooms=38 result=Defeat
+we-immortal seed4     sim-fitness: policy=random seed=4 maps=v0.0.1 deepestActBoss=2 damageTaken=21112 healed=11506 actBossDamage=1:232,2:9351 actBossHp=1:9999,2:3491 rooms=38 result=Defeat
 we-immortal seed4     sim-result: seed=4 maps=v0.0.1 result=Defeat acts=3 rooms=38 fights=25 hp=0/9995 problems=0 error=none stopped because the run finished
-we-mortal seed101   sim-fitness: policy=random seed=101 maps=v0.0.1 deepestActBoss=0 damageTaken=48 healed=0 actBossDamage= actBossHp= rooms=6 result=Defeat
+we-mortal seed101   sim-fitness: policy=random seed=101 maps=v0.0.1 deepestActBoss=0 damageTaken=50 healed=0 actBossDamage= actBossHp= rooms=6 result=Defeat
 we-mortal seed101   sim-result: seed=101 maps=v0.0.1 result=Defeat acts=1 rooms=6 fights=5 hp=0/400 problems=0 error=none stopped because the run finished
-we-mortal seed102   sim-fitness: policy=random seed=102 maps=v0.0.1 deepestActBoss=0 damageTaken=313 healed=0 actBossDamage= actBossHp= rooms=9 result=Defeat
+we-mortal seed102   sim-fitness: policy=random seed=102 maps=v0.0.1 deepestActBoss=0 damageTaken=312 healed=0 actBossDamage= actBossHp= rooms=9 result=Defeat
 we-mortal seed102   sim-result: seed=102 maps=v0.0.1 result=Defeat acts=1 rooms=9 fights=4 hp=0/400 problems=0 error=none stopped because the run finished
-witch-immortal seed1     sim-fitness: policy=random seed=1 maps=v0.0.1 deepestActBoss=4 damageTaken=1979 healed=1967 actBossDamage=1:65,2:432,3:921,4:1979 actBossHp=1:9999,2:9755,3:9993,4:9987 rooms=68 result=Ongoing
-witch-immortal seed1     sim-result: seed=1 maps=v0.0.1 result=Ongoing acts=4 rooms=68 fights=41 hp=9987/9987 problems=0 error=none stopped because the fight at act 4 r19c0 (labyrinth_boss_mother_of_natron_and_resin) did not end in 100 turns
-witch-immortal seed2     sim-fitness: policy=random seed=2 maps=v0.0.1 deepestActBoss=5 damageTaken=1599 healed=1441 actBossDamage=1:73,2:349,3:979,4:1407,5:1599 actBossHp=1:9961,2:9999,3:9868,4:9744,5:9841 rooms=71 result=Ongoing
-witch-immortal seed2     sim-result: seed=2 maps=v0.0.1 result=Ongoing acts=5 rooms=71 fights=40 hp=9841/9999 problems=0 error=none stopped because a turn at act 5 r2c0 (act_5_nanshe_keeper_of_the_just_ration) played 50 cards without ending — last 'take_from_tomorrow'
+witch-immortal seed1     sim-fitness: policy=random seed=1 maps=v0.0.1 deepestActBoss=5 damageTaken=3356 healed=3158 actBossDamage=1:86,2:557,3:1673,4:2999,5:3356 actBossHp=1:9999,2:9999,3:9999,4:9058,5:9801 rooms=71 result=Victory
+witch-immortal seed1     sim-result: seed=1 maps=v0.0.1 result=Victory acts=5 rooms=71 fights=45 hp=9561/10000 problems=0 error=none stopped because the run finished
+witch-immortal seed2     sim-fitness: policy=random seed=2 maps=v0.0.1 deepestActBoss=5 damageTaken=1633 healed=1110 actBossDamage=1:76,2:230,3:785,4:1110,5:1633 actBossHp=1:9958,2:9999,3:9482,4:9936,5:9476 rooms=71 result=Victory
+witch-immortal seed2     sim-result: seed=2 maps=v0.0.1 result=Victory acts=5 rooms=71 fights=43 hp=631/9999 problems=0 error=none stopped because the run finished
 witch-immortal seed3     sim-fitness: policy=random seed=3 maps=v0.0.1 deepestActBoss=5 damageTaken=3235 healed=2932 actBossDamage=1:80,2:306,3:2246,4:2844,5:3235 actBossHp=1:9919,2:9813,3:8103,4:9776,5:9696 rooms=71 result=Ongoing
 witch-immortal seed3     sim-result: seed=3 maps=v0.0.1 result=Ongoing acts=5 rooms=71 fights=48 hp=9696/9997 problems=0 error=none stopped because a turn at act 5 r2c0 (act_5_nanshe_keeper_of_the_just_ration) played 50 cards without ending — last 'murder_of_crows'
-witch-immortal seed4     sim-fitness: policy=random seed=4 maps=v0.0.1 deepestActBoss=5 damageTaken=2441 healed=2107 actBossDamage=1:117,2:403,3:1136,4:2063,5:2441 actBossHp=1:9999,2:9999,3:9999,4:9994,5:9665 rooms=70 result=Defeat
-witch-immortal seed4     sim-result: seed=4 maps=v0.0.1 result=Defeat acts=5 rooms=70 fights=48 hp=0/9994 problems=0 error=none stopped because the run finished
+witch-immortal seed4     sim-fitness: policy=random seed=4 maps=v0.0.1 deepestActBoss=3 damageTaken=2211 healed=2179 actBossDamage=1:134,2:487,3:1472 actBossHp=1:9865,2:9810,3:9167 rooms=64 result=Ongoing
+witch-immortal seed4     sim-result: seed=4 maps=v0.0.1 result=Ongoing acts=4 rooms=64 fights=39 hp=9967/9989 problems=0 error=none stopped because the fight at act 4 r15c1 (labyrinth_elite_keeper_of_the_thirty_six_decans) did not end in 100 turns
 witch-mortal seed101   sim-fitness: policy=random seed=101 maps=v0.0.1 deepestActBoss=2 damageTaken=748 healed=382 actBossDamage=1:67,2:382 actBossHp=1:333,2:171 rooms=43 result=Defeat
 witch-mortal seed101   sim-result: seed=101 maps=v0.0.1 result=Defeat acts=3 rooms=43 fights=29 hp=0/400 problems=0 error=none stopped because the run finished
-witch-mortal seed102   sim-fitness: policy=random seed=102 maps=v0.0.1 deepestActBoss=2 damageTaken=664 healed=349 actBossDamage=1:92,2:301 actBossHp=1:308,2:201 rooms=46 result=Defeat
+witch-mortal seed102   sim-fitness: policy=random seed=102 maps=v0.0.1 deepestActBoss=2 damageTaken=669 healed=354 actBossDamage=1:97,2:306 actBossHp=1:303,2:201 rooms=46 result=Defeat
 witch-mortal seed102   sim-result: seed=102 maps=v0.0.1 result=Defeat acts=3 rooms=46 fights=28 hp=0/400 problems=0 error=none stopped because the run finished
 #
 # ── how long it took when recorded (informational, never compared) ──
-#time apprentice-immortal seed1     76.9 s
-#time apprentice-immortal seed2     48.7 s
-#time apprentice-immortal seed3     50.8 s
-#time apprentice-immortal seed4     47.5 s
-#time apprentice-mortal seed101   26.3 s
-#time apprentice-mortal seed102   25.4 s
-#time immortal seed1     239.0 s
-#time immortal seed10    25.0 s
-#time immortal seed11    51.9 s
-#time immortal seed12    84.4 s
-#time immortal seed2     26.0 s
-#time immortal seed3     71.3 s
-#time immortal seed4     64.1 s
-#time immortal seed5     74.0 s
-#time immortal seed6     63.0 s
-#time immortal seed7     84.4 s
-#time immortal seed8     29.7 s
-#time immortal seed9     69.8 s
-#time lieutenant-immortal seed1     78.9 s
-#time lieutenant-immortal seed2     76.9 s
-#time lieutenant-immortal seed3     55.7 s
-#time lieutenant-immortal seed4     92.9 s
-#time lieutenant-mortal seed101   26.7 s
-#time lieutenant-mortal seed102   21.0 s
-#time mortal seed101   24.3 s
-#time mortal seed102   19.3 s
-#time mortal seed103   20.5 s
-#time we-immortal seed1     38.5 s
-#time we-immortal seed2     60.0 s
-#time we-immortal seed3     25.1 s
-#time we-immortal seed4     30.0 s
-#time we-mortal seed101   21.5 s
-#time we-mortal seed102   20.1 s
-#time witch-immortal seed1     88.3 s
-#time witch-immortal seed2     84.5 s
-#time witch-immortal seed3     95.8 s
-#time witch-immortal seed4     81.1 s
-#time witch-mortal seed101   45.8 s
-#time witch-mortal seed102   40.9 s
-# total run-seconds 2206.0 (wall clock depends on --jobs)
+#time apprentice-immortal seed1     57.0 s
+#time apprentice-immortal seed2     54.1 s
+#time apprentice-immortal seed3     50.7 s
+#time apprentice-immortal seed4     46.3 s
+#time apprentice-mortal seed101   22.9 s
+#time apprentice-mortal seed102   29.7 s
+#time immortal seed1     227.2 s
+#time immortal seed10    25.5 s
+#time immortal seed11    33.9 s
+#time immortal seed12    84.7 s
+#time immortal seed2     69.1 s
+#time immortal seed3     73.4 s
+#time immortal seed4     67.5 s
+#time immortal seed5     82.1 s
+#time immortal seed6     69.7 s
+#time immortal seed7     60.9 s
+#time immortal seed8     91.6 s
+#time immortal seed9     49.6 s
+#time lieutenant-immortal seed1     84.2 s
+#time lieutenant-immortal seed2     77.3 s
+#time lieutenant-immortal seed3     56.0 s
+#time lieutenant-immortal seed4     34.6 s
+#time lieutenant-mortal seed101   25.7 s
+#time lieutenant-mortal seed102   21.2 s
+#time mortal seed101   24.9 s
+#time mortal seed102   20.2 s
+#time mortal seed103   21.3 s
+#time we-immortal seed1     23.9 s
+#time we-immortal seed2     43.9 s
+#time we-immortal seed3     24.7 s
+#time we-immortal seed4     28.6 s
+#time we-mortal seed101   21.3 s
+#time we-mortal seed102   19.9 s
+#time witch-immortal seed1     75.3 s
+#time witch-immortal seed2     107.8 s
+#time witch-immortal seed3     94.8 s
+#time witch-immortal seed4     57.8 s
+#time witch-mortal seed101   45.6 s
+#time witch-mortal seed102   41.4 s
+# total run-seconds 2146.3 (wall clock depends on --jobs)
