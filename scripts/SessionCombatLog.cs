@@ -168,7 +168,7 @@ public partial class SessionScreen
     {
         StatusDefinition? definition = null;
         combat.State.DefinitionRegistry?.TryGetStatus(new StatusDefinitionId(id), out definition);
-        return Escape(definition is { DisplayNameKey.Length: > 0 } ? definition.DisplayNameKey : Humanized(id));
+        return Escape(definition is { DisplayNameKey.Length: > 0 } ? Glossary.Readable(definition.DisplayNameKey) : Humanized(id));
     }
 
     private static string Signed(int n) => n > 0 ? $"+{n}" : n.ToString();

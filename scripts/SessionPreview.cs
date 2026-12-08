@@ -146,7 +146,7 @@ public partial class SessionScreen
         StatusDefinition? definition = null;
         combat.State.DefinitionRegistry?.TryGetStatus(status.DefinitionId, out definition);
         return definition is not null && !string.IsNullOrWhiteSpace(definition.DisplayNameKey)
-            ? definition.DisplayNameKey
+            ? Glossary.Readable(definition.DisplayNameKey)
             : Humanized(status.DefinitionId.value);
     }
 

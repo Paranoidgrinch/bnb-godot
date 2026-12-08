@@ -6844,7 +6844,7 @@ public partial class SessionScreen : Control
         StatusInstance status, StatusDefinition? definition, CombatantState? bearer = null)
     {
         var name = definition is not null && !string.IsNullOrWhiteSpace(definition.DisplayNameKey)
-            ? definition.DisplayNameKey
+            ? Glossary.Readable(definition.DisplayNameKey)
             : Humanized(status.DefinitionId.value);
         // THE HEDGE WITCH'S COUNTS (v2): Hexed is what it bursts for at the next boil; Misfortune is the chance it is
         // rolled at (at most 60 %), never more than the roll can give.
@@ -6852,11 +6852,30 @@ public partial class SessionScreen : Control
             return (name, $"{status.Stacks}");
         if (status.DefinitionId.value == "misfortune")
             return (name, $"{Math.Min(status.Stacks, 60)}%");
+        // A RULE THAT COUNTS IN A COUNTER (audit 2026-12-08: "counters for effects are not visible"): the status
+        // names the bearer's counter its badge shows — "the damage of this turn so far", "how far the line moved".
+        if (bearer is not null && ShownCounterOf(status.DefinitionId.value) is { } shown)
+        {
+            var count = bearer.GetCounter(new CounterId(shown));
+            return ($"{name}{(status.PendingTurns > 0 ? $" (in {status.PendingTurns})" : "")}", count > 0 ? $"{count}" : "");
+        }
         var magnitude = status.Stacks > 0 && (definition?.UsesStacks ?? true) ? $"{status.Stacks}"
             : status.DurationTurns > 0 && (definition?.UsesDuration ?? true) ? $"{status.DurationTurns}t"
             : status.Charges > 0 && (definition?.UsesCharges ?? true) ? $"{status.Charges}c" : "";
         var pending = status.PendingTurns > 0 ? $" (in {status.PendingTurns})" : "";
         return ($"{name}{pending}", magnitude);
+    }
+
+    // Which statuses show a counter of their bearer instead of their own stacks, from the game document (the engine's
+    // status definitions do not carry it: it is presentation only).
+    private static Dictionary<string, string>? _shownCounters;
+
+    private static string? ShownCounterOf(string statusId)
+    {
+        _shownCounters ??= GameHost.Instance.Blueprint.Statuses
+            .Where(s => !string.IsNullOrEmpty(s.ShownCounter))
+            .ToDictionary(s => s.Id, s => s.ShownCounter!, StringComparer.Ordinal);
+        return _shownCounters.GetValueOrDefault(statusId);
     }
 
     // The chips as one line of text — what the headless checks read, and what a log line would say.
@@ -6881,7 +6900,7 @@ public partial class SessionScreen : Control
     private static string StatusText(StatusInstance status, StatusDefinition? definition)
     {
         var name = definition is not null && !string.IsNullOrWhiteSpace(definition.DisplayNameKey)
-            ? definition.DisplayNameKey
+            ? Glossary.Readable(definition.DisplayNameKey)
             : Humanized(status.DefinitionId.value);
 
         // …filtered by what the status is DECLARED to count (the blueprint does carry that), so a plain marker
@@ -6896,7 +6915,7 @@ public partial class SessionScreen : Control
 
     private static string StatusTooltip(StatusInstance status, StatusDefinition? definition)
     {
-        var description = definition?.DescriptionKey;
+        var description = Glossary.Readable(definition?.DescriptionKey);
         return string.IsNullOrWhiteSpace(description)
             ? StatusText(status, definition)
             : $"{StatusText(status, definition)}\n{description}";

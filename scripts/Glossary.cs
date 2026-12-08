@@ -30,6 +30,28 @@ public static class Glossary
 
     private static string _builtFor = "";
 
+    // THE ENGINE'S OWN STATUSES carry localisation keys, not words ("status.standard.stun.name"): BnB names most of
+    // them itself, but a few reach the screen as they are (audit 2026-12-08: a buried hero wore
+    // "status.standard.stun.name"). A key is read as a word here; anything else passes through unchanged.
+    private static readonly Dictionary<string, string> EngineWords = new(StringComparer.Ordinal)
+    {
+        ["status.standard.stun.name"] = "Stunned",
+        ["status.standard.stun.description"] = "Loses its next turn.",
+    };
+
+    public static string Readable(string? key)
+    {
+        if (string.IsNullOrEmpty(key) || !key.StartsWith("status.", StringComparison.Ordinal))
+            return key ?? "";
+        if (EngineWords.TryGetValue(key, out var word))
+            return word;
+        var parts = key.Split('.');
+        if (parts.Length >= 3 && parts[^1] == "description")
+            return "";
+        var stem = parts.Length >= 3 ? parts[^2] : key;
+        return stem.Length == 0 ? key : char.ToUpperInvariant(stem[0]) + stem[1..].Replace('_', ' ');
+    }
+
     public static void Build(RunBlueprint blueprint)
     {
         ArgumentNullException.ThrowIfNull(blueprint);

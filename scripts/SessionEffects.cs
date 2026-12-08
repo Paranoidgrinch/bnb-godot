@@ -167,7 +167,7 @@ public partial class SessionScreen
             || _ruled.Any(r => r.Owner.Id == applied.TargetCombatantId && r.Status.DefinitionId == applied.StatusDefinitionId))
             return null;
         var name = !string.IsNullOrWhiteSpace(definition.DisplayNameKey)
-            ? definition.DisplayNameKey
+            ? Glossary.Readable(definition.DisplayNameKey)
             : Humanized(applied.StatusDefinitionId.value);
         var colour = definition.Polarity == StatusPolarity.Buff ? MoonvineTheme.Accent : MoonvineTheme.Harm;
         if (applied.Outcome == StatusApplicationOutcome.BlockedByInterceptor)
